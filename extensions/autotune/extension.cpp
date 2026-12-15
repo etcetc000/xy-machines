@@ -13,6 +13,7 @@ constexpr const char* scales[] = {
     "F# major", "G major", "Ab major", "A major", "Bb major", "B major",
     "C minor", "C# minor", "D minor", "Eb minor", "E minor", "F minor",
     "F# minor", "G minor", "G# minor", "A minor", "Bb minor", "B minor",
+    "lift +3", "lift +5", "lift +7", "stack", "wide",
 };
 constexpr const char* speeds[] = {"smooth", "hard"};
 constexpr const char* harmonies[] = {

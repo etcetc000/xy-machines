@@ -6,6 +6,12 @@ the selected key and scale at A440. It tracks roughly 70–900 Hz and preserves
 both channels of the 3.5 mm input. Unpitched sounds pass through with the same
 15.2 ms base delay.
 
+## Vocal tuning
+
+For vocals, start with Smooth at 80% in the song's key. Reduce Amount to 67% to let more vibrato through. At 100% Smooth keeps the original response time. Hard still snaps within one render block after detection.
+
+Once a note is established, the tuner holds it across small pitch fluctuations at the boundary between two allowed notes. The margin is about 3 cents in Hard, 14 cents in Smooth at full strength and 20 cents in partial Smooth. This also stabilizes the lead note used by harmonies. Reducing Amount in Smooth slows the correction response in steps. It does not add a delay buffer. Slow response can be audible on very quick melodies.
+
 ## Try it
 
 1. Use a firmware build that includes Auto Tune.
@@ -71,3 +77,27 @@ The tracker normalizes the decimated input before the [YIN difference search](ht
 to preserve sensitivity at the Aux mixer's signal levels.
 Two interpolated delay taps one detected period apart shift both channels
 together. Fixed-point DSP and audio memory are preallocated.
+
+## Harmony voicing
+
+With tuning active, Double adds about seven cents to the corrected lead. Thirds, Triad, Octaves and Choir take their intervals from the scale and follow the lead's remaining pitch movement. With correction off, the pitched backing voices still follow scale targets and Double follows the dry input. The old harmony fades out over at most three blocks in Hard and six in Smooth once the detector reports a distant jump or loses pitch. Detection takes additional time.
+
+Select the song's key on Aux 5 M1 with Shift held. With Shift still held, press M1 for Harmony and Blend. Try these starting settings.
+
+| Sound | Retune | Amount | Harmony | Blend |
+|---|---|---:|---|---:|
+| Light correction | Smooth | 67% | Off | 0% |
+| Layered lead | Smooth | 80% | Double | 10% |
+| Hard snap | Hard | 100% | Double | 20% |
+| Chord stack | Hard | 100% | Triad | 40% |
+
+Compile bench/audition.cpp as C++11 using the same include paths as bench/timing.cpp. It writes 16 seconds of mono signed 16-bit PCM at 44100 Hz to standard output. The four equal sections use a synthetic A minor vowel glide, first dry, then light correction, hard snap and the chord stack. This is a host-side demonstration. Real vocal testing is still needed.
+
+## Stack and Lift
+
+On Aux 5 M1, hold Shift and use the Tune encoder past B minor. All existing 27 values keep their indices.
+
+- **Stack** adds a fifth below, a third below and a third above. **Wide** adds a lower octave, a third below and a fifth above. These intervals follow the Brain pitch classes. A missing or chromatic scale falls back to C major (also A natural minor). They do not read held chord notes. Both modes select their own voicing and override the Harmony knob. Hold Shift and press M1, then raise Blend to 60% to hear the other voices. Start with Hard and Amount at 100%. Blend at zero leaves the lead only.
+- **Lift +3**, **Lift +5** and **Lift +7** raise voiced material by that many semitones at full Amount without snapping the melody to a scale. Start with Hard, 100% and Harmony off. Partial Amount interpolates the frequency ratio. Unvoiced sections pass through with the original delay. This is a pitch shift with no separate formant processing or playback speed change.
+
+Run the audition executable with the argument stacks for six four-second sections. They are dry, Stack, Wide and the three Lift settings. The listening WAV matches levels between takes. This version still needs a device test.

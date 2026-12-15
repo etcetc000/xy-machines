@@ -1,5 +1,9 @@
 # Auto Tune hardware measurements
 
+## Stack and Lift
+
+Hardware measurements below predate these changes. Measure both stacks and all Lift modes on device before treating their workload as qualified. Use bench/timing.cpp for relative host comparisons only. Compile it with the extension directory and the SDK sdk/include directory in the include path.
+
 ## v0.2.1 review measurement
 
 Measured on OP-XY OS 1.2.1, SDK `429783f8`, with the production DSP at

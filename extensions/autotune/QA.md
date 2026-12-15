@@ -40,3 +40,18 @@ Use headphones for the microphone check.
     on quiet vowels, loud vowels and sibilants. Then use both together with
     Hard tuning and harmony while a busy project plays. Time the complete
     vocal chain on the device.
+
+12. In Chromatic, sing A4 and slowly approach the midpoint to Bb4. Check for chatter on slight vibrato and deliberate movement to Bb4. Repeat downward and after silence. Compare Smooth 67%, 80%, 100% and Hard. Repeat with Third Up enabled and switch keys while holding the note.
+
+## Harmony checks
+
+- With A minor and Hard 100%, compare Double at 20% against the solo voice on a sustained flat A. Listen for a tight double. Reduce correction to Smooth 67% and check for natural pitch movement.
+- Compare Third Up and Triad as the lead moves from A to B and C. Change key on a held note and check that the intervals update.
+- Alternate low and high notes, consonants and short pauses. Check for stale harmony, clicks or delayed lead recovery. Switch through each harmony while singing.
+- Measure worst-case CPU on the device with Hard, Choir, Compress and De-ess while a busy project plays.
+
+## Stack and Lift
+
+- With Brain set to C major, try Stack and Wide at 60% Blend, Hard and full Amount. Sing C, D and E. Compare the scale-aware backing notes, then switch to minor. Check for clean attacks and release on stops and breaths. Confirm Blend zero removes the backing.
+- Speak and sing with Harmony off at Lift +3, +5 and +7. Try lower register phrases, plosives and sibilants. Check stereo input, direction of shift, switching to Off and returning to ordinary Auto.
+- Profile each four-voice stack at full Blend with both dynamics processors on while a busy project plays. Check average and peak on the device.
