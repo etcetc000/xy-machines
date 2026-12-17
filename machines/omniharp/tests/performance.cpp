@@ -12,7 +12,7 @@ struct Rig {
     Controls c{};
     Plan p{};
     void extra(unsigned k, unsigned index) {
-        const unsigned counts[] = {10,5,3,2};
+        const unsigned counts[] = {4,5,3,2,10};
         c.shift_value[k] = ((2*index+1)*16384/counts[k]) << 16;
     }
     void set(unsigned k, unsigned index) {
@@ -21,7 +21,7 @@ struct Rig {
     }
     Rig() {
         c.lowest_key = 53; set(4,1);
-        set(5,2); set(7,1); extra(1,2); extra(2,1); extra(3,1);
+        set(5,2); extra(0,2); set(7,1); extra(1,2); extra(2,1); extra(3,1);
     }
     void play(unsigned n, std::initializer_list<int> pitches) {
         require(omniharp::press(state,c,n,100,p));
@@ -54,7 +54,7 @@ int main() {
     for (unsigned bed=0; bed<4; ++bed) {
         Rig a;
         a.set(4,0); a.set(0,tonic); a.set(1,style); a.set(2,inv);
-        a.set(3,spread); a.set(5,bed);
+        a.set(3,spread); a.extra(0,bed);
         for (unsigned note=53; note<77; ++note) {
             require(omniharp::press(a.state,a.c,note,100,a.p));
             require(a.p.count>=3 && a.p.count<=max_tones);
@@ -72,11 +72,12 @@ int main() {
     lift.play(54,{55,59,62}); require(!lift.off(54));
     lift.play(55,{57,60,64}); require(!lift.off(55));
     lift.play(56,{53,57,60}); require(!lift.off(56));
+    for (unsigned book=0; book<4; ++book)
     for (unsigned map=2; map<omniharp::mapCount; ++map)
     for (unsigned tonic=0; tonic<12; ++tonic)
     for (unsigned style=0; style<3; ++style) {
         Rig a;
-        a.set(4,map); a.set(0,tonic); a.set(1,style);
+        a.set(5,book); a.set(4,map); a.set(0,tonic); a.set(1,style);
         for (unsigned n=53; n<77; ++n) {
             require(omniharp::press(a.state,a.c,n,100,a.p));
             require(a.p.count>=3);
@@ -87,6 +88,12 @@ int main() {
         }
     }
 
+    Rig expressive;
+    expressive.set(4,0); expressive.extra(1,3); expressive.extra(3,0);
+    expressive.play(60,{72,76,79,84});
+    expressive.c.shift=1;
+    require(!std::strcmp(expressive.page().values[3],"Double"));
+    require(!expressive.off(60));
     Rig flow;
     flow.play(60,{60,64,67}); require(!flow.off(60));
     flow.play(57,{60,64,69}); require(!std::strcmp(flow.page().text,"AMin/C"));
@@ -104,7 +111,7 @@ int main() {
     for (unsigned from=53; from<65; ++from)
     for (unsigned to=53; to<65; ++to) {
         Rig a;
-        a.set(5,3); a.set(0,tonic);
+        a.extra(0,3); a.set(0,tonic);
         a.c.value[3] = spread*0x30000000u;
         auto in_key = [tonic](unsigned pitch) {
             return (0xab5u >> ((pitch+12-tonic)%12)) & 1;
@@ -145,13 +152,13 @@ int main() {
     r.extra(3,0); r.play(65,{}); require(r.off(65));
     r.set(0,7); r.play(60,{55,59,62}); require(!r.off(60));
     r.set(0,0); r.play(59,{59,62,67}); require(!r.off(59));
-    r.set(5,1); r.play(53,{41}); require(!r.off(53));
-    r.set(5,3); r.extra(0,4); r.play(60,{48,60,64,67,71});
+    r.extra(0,1); r.play(53,{41}); require(!r.off(53));
+    r.extra(0,3); r.extra(4,4); r.play(60,{48,60,64,67,71});
     r.set(6,3); r.play(65,{72,76,79,83});
     require(r.p.tones[3].delay == 18 && r.p.tones[3].velocity == 70);
     require(!r.off(65)); r.play(68,{83,79,76,72}); require(!r.off(68));
     r.play(76,{107}); require(!r.off(76)); require(!r.off(60));
-    r.set(5,0); r.play(60,{}); r.c.lowest_key = 41;
+    r.extra(0,0); r.play(60,{}); r.c.lowest_key = 41;
     require(r.off(60)); require(!r.state.count);
     r.state={}; require(r.page().lit == 0);
 
@@ -165,7 +172,7 @@ int main() {
     require(!std::strcmp(v.page().values[2],"1st") && !std::strcmp(v.page().values[3],"Open"));
     v.play(68,{96,100,103}); require(!v.off(68));
     require(!v.off(65)); require(!v.off(60));
-    v.set(5,3); v.play(60,{48,64,72,79});
+    v.extra(0,3); v.play(60,{48,64,72,79});
     v.c.shift = 0;
     v.play(65,{76,84,91}); require(!v.off(65));
     v.set(6,2); v.play(67,{91,84,76}); require(!v.off(67));
@@ -175,7 +182,7 @@ int main() {
     v.c.shift = 0;
     v.play(60,{48,72,88,91}); require(!std::strcmp(v.page().values[3],"Wide"));
     require(!v.off(60));
-    v.extra(0,4); v.play(60,{48,71,84,88,91});
+    v.extra(4,4); v.play(60,{48,71,84,88,91});
     require(!std::strcmp(v.page().values[2],"3rd")); require(!v.off(60));
     v.c.value[3] = 0x40000000;
     v.play(60,{48,71,76,84,91}); require(!v.off(60));
@@ -189,7 +196,7 @@ int main() {
         a.c.lowest_key=low;
         a.c.value[2] = ((2*inv+3)*16384/5)<<16;
         a.c.value[3] = spread*0x30000000u;
-        a.extra(0,q); a.set(5,0); a.extra(1,oct);
+        a.extra(4,q); a.extra(0,0); a.extra(1,oct);
         a.play(low+key,{});
         int previous=-1;
         for (unsigned n=low+12; n<low+24; ++n) {

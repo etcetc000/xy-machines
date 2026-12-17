@@ -29,13 +29,13 @@
     },
     {
       "id": "style",
-      "label": "Style",
+      "label": "Mood",
       "default": 0.166667,
       "mapping": {
         "kind": "enum",
         "labels": [
-          "Pop",
-          "Soul",
+          "Plain",
+          "Rich",
           "Air"
         ]
       },
@@ -43,7 +43,7 @@
     },
     {
       "id": "inversion",
-      "label": "Inv",
+      "label": "Shape",
       "default": 0.1,
       "mapping": {
         "kind": "enum",
@@ -59,7 +59,7 @@
     },
     {
       "id": "spread",
-      "label": "Spread",
+      "label": "Space",
       "default": 0.166667,
       "mapping": {
         "kind": "enum",
@@ -101,16 +101,16 @@
       "display": "enum"
     },
     {
-      "id": "backing",
-      "label": "Bed",
+      "id": "book",
+      "label": "Book",
       "default": 0.625,
       "mapping": {
         "kind": "enum",
         "labels": [
-          "Mute",
-          "Bass",
-          "Chord",
-          "Full"
+          "Beats",
+          "Soul",
+          "Core",
+          "Film"
         ]
       },
       "display": "enum"
@@ -132,7 +132,7 @@
     },
     {
       "id": "pace",
-      "label": "Pace",
+      "label": "Speed",
       "default": 0.375,
       "mapping": {
         "kind": "enum",
@@ -150,22 +150,16 @@
   "resources": {},
   "shift": [
     {
-      "id": "quality",
-      "label": "Chord",
-      "default": 0.05,
+      "id": "backing",
+      "label": "Bed",
+      "default": 0.625,
       "mapping": {
         "kind": "enum",
         "labels": [
-          "Auto",
-          "Maj",
-          "Min",
-          "7",
-          "Maj7",
-          "Min7",
-          "Aug",
-          "Dim",
-          "Sus4",
-          "Add9"
+          "Mute",
+          "Bass",
+          "Chord",
+          "Full"
         ]
       },
       "display": "enum"
@@ -209,6 +203,27 @@
         "labels": [
           "Off",
           "On"
+        ]
+      },
+      "display": "enum"
+    },
+    {
+      "id": "quality",
+      "label": "Chord",
+      "default": 0.05,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          "Auto",
+          "Maj",
+          "Min",
+          "7",
+          "Maj7",
+          "Min7",
+          "Aug",
+          "Dim",
+          "Sus4",
+          "Add9"
         ]
       },
       "display": "enum"

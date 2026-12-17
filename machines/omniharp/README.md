@@ -7,56 +7,57 @@ The eight saved control slots have changed.
 
 ## Play a song
 
-1. Start with **Song**, **Pop**, **Flow** and **Close**. Try C, A, F, G on
-   the lower keyboard. In C major you get C, Am, F, G. Change Key to
-   transpose without changing fingering. The header pairs each major key
-   with its relative minor. Choose the key by ear or match Brain manually.
-2. Repeat those keys one octave up for the next style. Pop goes to Soul,
-   Soul to Air and Air back to Pop. The upper half plays variations in the
-   same register. The black keys add colour. All 24 keys work on their own.
-3. Click any encoder. Turn Map to **Lift** and play F, F#, G, G# from left
-   to right. In C those give C, G, Am, F. Try the next four keys for a
-   response and the last four for a turnaround. A, B and C above the key
-   markers refer to these three phrase groups. Brackets mark your step.
-4. Switch to **Dusk** for a minor start. You control the timing and order.
-   Skip, repeat or sequence steps freely. Each group uses four adjacent
-   keys, counting both black and white. Both octaves share that map.
+Choose Song and try C, A, F, G on the lower keyboard. In C major this
+gives C, Am, F, G. Change Key to transpose without changing fingering.
+The header pairs each major key with its relative minor. Set your song key
+manually. This player has no direct access to Brain.
+
+Repeat on the upper octave to move from Plain to Rich, Rich to Air or Air
+back to Plain. Black keys add colour. All 24 keys work independently.
 
 ## Knobs
 
 | Knob | Page 1 | Page 2 |
 | --- | --- | --- |
-| 1 | Key transposes all chords | Map selects Song, Harp or one of 16 banks |
-| 2 | Style selects Pop triads, Soul sevenths and sixths, or Air suspensions and added notes | Bed selects Soft, Soft+B (bass), Chord or Full (chord and bass) |
-| 3 | Inv selects Flow, Root, 1st, 2nd or 3rd inversion | Brush selects simultaneous Pick, Up, Down or alternating strokes |
-| 4 | Spread selects Close, Open or Wide | Pace selects Snap, Swift, Lazy or Slow |
+| 1 | Key sets the song key | Map selects Song, Harp or one of 16 banks |
+| 2 | Mood gives simple triads, richer sevenths or airy added tones | Book swaps the 16 banks. Song and Harp stay the same |
+| 3 | Shape selects Flow, root position or a manual inversion | Brush plays together, up, down or alternating |
+| 4 | Space opens up the chord | Speed sets the gap between brushed notes |
 
-Flow chooses a nearby voicing based on the last chord, with a penalty for
-tight low semitones. Slash notes show the bottom chord voice. An optional
-separate bass follows the mapped root. Third inversion on a triad raises
-the whole chord an octave. Close, Open and Wide on C major in root position
-give C4 E4 G4, C4 G4 E5 and C4 E5 G5. Changes take effect on the next press.
-Brush delays are 2, 6, 12 or 20 player steps at 240 per quarter note.
-Hold through a stroke. Release keys before changing track octave. The SDK
-supports eight simultaneous input plans. Instrument polyphony can be lower.
-Use middle octaves to avoid clipping pitches outside MIDI range.
+Click an encoder to change pages. Flow keeps the chord voices near the last
+chord. Slash notes show the bottom voice. The separate bass follows the
+mapped root. Third inversion on a triad raises it an octave. Close, Open
+and Wide on C major in root position give C4 E4 G4, C4 G4 E5 and C4 E5 G5.
+Re-strike to hear edits. Hold through a brush. Very high and low notes can
+fall outside MIDI range. Use a middle octave and release before shifting.
 
-## Harp
+## Shift
 
-In Harp, lower keys select chords, upper keys pluck or brush strings.
-Bed offers Mute, Bass, Chord or Full. Hold remembers the last chord after
-release. The newest held root wins. Releasing it restores the prior held
-root. Held strings keep their pitch. Use instrument release to set the tail.
+On page 1, hold Shift and turn 1 for Body (Soft, Soft+B, Chord or Full),
+2 for octave, 3 for touch and 4 for a quiet high octave double of the
+lowest chord voice. B adds bass. Shift settings reset on player selection
+and project load. The eight main controls save. Slot 6 now stores Book.
+A previous Chord backing setting maps to Core.
 
-Optional Harp settings on page 1 with Shift are fixed quality override,
-string octave, touch and hold. Auto uses the selected style. A fixed
-quality uses literal chromatic roots outside the scale lock. These four
-settings reset on player selection and project load. The main eight save.
+In Harp, lower keys select chords and upper keys pluck or brush strings.
+Shift on page 1 gives backing (Mute, Bass, Chord or Full), string octave,
+touch and Hold. Hold remembers the last chord. Releasing a newer key
+restores the older held root. On page 2, Shift + 1 in Harp overrides Auto
+with a fixed chord shape on literal chromatic roots outside the scale lock.
 
-## Banks
+## Find a progression
 
-Each digit is a scale degree in the selected major key. In C, 1 to 6
-mean C, Dm, Em, F, G and Am in Pop.
+Page 2, first choose Lift with knob 1 and Core with knob 2. Play the first
+four adjacent keys F, F#, G, G# to get C, G, Am, F. Switch Book to Beats
+for BoomBap, Soul for Neo or Film for Score. The next four keys give B,
+and the last four C. The upper octave offers a different colour on the
+same progression. Control the timing, repeat or skip steps freely.
+
+Each digit is a scale degree in the chosen major key. 1 to 6 in C map
+to C, Dm, Em, F, G and Am before colouring. The genre names describe
+harmonic starting points. You supply the groove, patch and rhythm.
+
+### Core
 
 | Map | A | B | C |
 | --- | --- | --- | --- |
@@ -76,6 +77,77 @@ mean C, Dm, Em, F, G and Am in Pop.
 | Amber | 3641 | 4263 | 2536 |
 | Wave | 4561 | 5416 | 3254 |
 | Haze | 2463 | 4152 | 5362 |
+
+### Beats
+
+| Map | A | B | C |
+| --- | --- | --- | --- |
+| BoomBap | 6262 | 6463 | 3626 |
+| LoFi | 4262 | 3624 | 2425 |
+| Dilla | 2636 | 4643 | 3632 |
+| Dust | 6326 | 4642 | 2362 |
+| Chop | 1464 | 6134 | 1435 |
+| Trap | 6363 | 6465 | 6163 |
+| Drill | 6636 | 6364 | 6336 |
+| Grime | 2462 | 2432 | 6232 |
+| Dub | 1515 | 4545 | 5154 |
+| Roots | 1414 | 4145 | 1545 |
+| Afro | 4165 | 4651 | 1456 |
+| Amapno | 1642 | 4162 | 6142 |
+| Garage | 2654 | 4316 | 6235 |
+| House | 4645 | 1465 | 4565 |
+| Disco | 2514 | 4512 | 1452 |
+| Techno | 6161 | 4141 | 6464 |
+
+### Soul
+
+| Map | A | B | C |
+| --- | --- | --- | --- |
+| Neo | 4362 | 3621 | 2513 |
+| Slow | 1362 | 4321 | 6215 |
+| RNB | 4615 | 3216 | 2356 |
+| Gospel | 1415 | 3614 | 4564 |
+| Church | 1462 | 2151 | 4151 |
+| Motown | 1624 | 5415 | 2145 |
+| Funk | 2525 | 2424 | 5451 |
+| Pocket | 2625 | 5262 | 2142 |
+| Piano | 1356 | 2465 | 1434 |
+| Jazz | 3652 | 2511 | 6252 |
+| Waltz | 1215 | 1541 | 2415 |
+| Bossa | 1426 | 2515 | 3615 |
+| Samba | 1615 | 2521 | 1461 |
+| Quiet | 4326 | 3262 | 6143 |
+| Velvet | 6132 | 4625 | 2453 |
+| Late | 3265 | 2461 | 3536 |
+
+### Film
+
+| Map | A | B | C |
+| --- | --- | --- | --- |
+| Score | 1643 | 6413 | 4351 |
+| Pines | 1463 | 4136 | 6314 |
+| Dawn | 1514 | 1561 | 4146 |
+| Dunes | 6564 | 3436 | 6563 |
+| Noir | 6324 | 2365 | 6432 |
+| Ghost | 6264 | 3634 | 4364 |
+| Stars | 1546 | 3146 | 5164 |
+| Glass | 1214 | 2421 | 4121 |
+| Drift | 1412 | 2124 | 6164 |
+| Cloud | 4142 | 2146 | 4312 |
+| Shore | 1516 | 5141 | 4161 |
+| Folk | 1542 | 4154 | 1512 |
+| Indie | 4153 | 1641 | 5134 |
+| Dream | 4315 | 4163 | 3612 |
+| City | 1562 | 4324 | 4531 |
+| End | 1654 | 4215 | 4511 |
+
+## Display builds
+
+The collection pin uses the two-octave marker page. Favs runs
+`python stage/export.py <fresh-folder>/omniharp` to export the same player
+with its animated zither page for SDK 1.26 and later. This page shows the
+last pluck order and a brief visual decay. It does not measure audio.
+The SDK browser preview of this page is silent.
 
 ## References
 
