@@ -5,22 +5,97 @@
   "press": "page",
   "parameters": [
     {
-      "id": "quality",
-      "label": "Chord",
-      "default": 0.05,
+      "id": "tonic",
+      "label": "Key",
+      "default": 0.041667,
       "mapping": {
         "kind": "enum",
         "labels": [
-          "Auto",
-          "Maj",
-          "Min",
-          "7",
-          "Maj7",
-          "Min7",
-          "Aug",
-          "Dim",
-          "Sus4",
-          "Add9"
+          "C",
+          "Db",
+          "D",
+          "Eb",
+          "E",
+          "F",
+          "Gb",
+          "G",
+          "Ab",
+          "A",
+          "Bb",
+          "B"
+        ]
+      },
+      "display": "enum"
+    },
+    {
+      "id": "style",
+      "label": "Style",
+      "default": 0.166667,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          "Pop",
+          "Soul",
+          "Air"
+        ]
+      },
+      "display": "enum"
+    },
+    {
+      "id": "inversion",
+      "label": "Inv",
+      "default": 0.1,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          "Flow",
+          "Root",
+          "1st",
+          "2nd",
+          "3rd"
+        ]
+      },
+      "display": "enum"
+    },
+    {
+      "id": "spread",
+      "label": "Spread",
+      "default": 0.166667,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          "Close",
+          "Open",
+          "Wide"
+        ]
+      },
+      "display": "enum"
+    },
+    {
+      "id": "layout",
+      "label": "Map",
+      "default": 0.0277778,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          "Song",
+          "Harp",
+          "Lift",
+          "Dusk",
+          "Soul",
+          "Home",
+          "Rain",
+          "Glow",
+          "Orbit",
+          "Deep",
+          "Bloom",
+          "Night",
+          "Float",
+          "Drive",
+          "Ease",
+          "Amber",
+          "Wave",
+          "Haze"
         ]
       },
       "display": "enum"
@@ -69,26 +144,28 @@
         ]
       },
       "display": "enum"
-    },
+    }
+  ],
+  "presets": {},
+  "resources": {},
+  "shift": [
     {
-      "id": "tonic",
-      "label": "Key",
-      "default": 0.041667,
+      "id": "quality",
+      "label": "Chord",
+      "default": 0.05,
       "mapping": {
         "kind": "enum",
         "labels": [
-          "C",
-          "Db",
-          "D",
-          "Eb",
-          "E",
-          "F",
-          "Gb",
-          "G",
-          "Ab",
-          "A",
-          "Bb",
-          "B"
+          "Auto",
+          "Maj",
+          "Min",
+          "7",
+          "Maj7",
+          "Min7",
+          "Aug",
+          "Dim",
+          "Sus4",
+          "Add9"
         ]
       },
       "display": "enum"
@@ -132,39 +209,6 @@
         "labels": [
           "Off",
           "On"
-        ]
-      },
-      "display": "enum"
-    }
-  ],
-  "presets": {},
-  "resources": {},
-  "shift": [
-    {
-      "id": "inversion",
-      "label": "Inv",
-      "default": 0.125,
-      "mapping": {
-        "kind": "enum",
-        "labels": [
-          "Root",
-          "1st",
-          "2nd",
-          "3rd"
-        ]
-      },
-      "display": "enum"
-    },
-    {
-      "id": "spread",
-      "label": "Spread",
-      "default": 0.166667,
-      "mapping": {
-        "kind": "enum",
-        "labels": [
-          "Close",
-          "Open",
-          "Wide"
         ]
       },
       "display": "enum"

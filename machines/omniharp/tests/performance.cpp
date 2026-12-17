@@ -11,13 +11,17 @@ struct Rig {
     omniharp::State state{};
     Controls c{};
     Plan p{};
+    void extra(unsigned k, unsigned index) {
+        const unsigned counts[] = {10,5,3,2};
+        c.shift_value[k] = ((2*index+1)*16384/counts[k]) << 16;
+    }
     void set(unsigned k, unsigned index) {
-        const unsigned counts[] = {10,4,4,4,12,5,3,2};
+        const unsigned counts[] = {12,3,5,3,omniharp::mapCount,4,4,4};
         c.value[k] = ((2*index+1)*16384/counts[k]) << 16;
     }
     Rig() {
-        c.lowest_key = 53;
-        set(1,2); set(3,1); set(5,2); set(6,1); set(7,1);
+        c.lowest_key = 53; set(4,1);
+        set(5,2); set(7,1); extra(1,2); extra(2,1); extra(3,1);
     }
     void play(unsigned n, std::initializer_list<int> pitches) {
         require(omniharp::press(state,c,n,100,p));
@@ -34,7 +38,98 @@ struct Rig {
 };
 
 int main() {
+    // Song starts on either half and transposes the same physical shapes.
+    Rig song;
+    song.set(4,0);
+    song.play(72,{60,64,67,71});
+    require(song.page().lit == (1u<<19));
+    require(!song.off(72));
+    song.set(2,1); song.set(6,2);
+    song.play(60,{67,64,60}); require(song.p.tones[2].delay == 12);
+    require(!song.off(60));
+    for (unsigned tonic=0; tonic<12; ++tonic)
+    for (unsigned style=0; style<3; ++style)
+    for (unsigned inv=0; inv<5; ++inv)
+    for (unsigned spread=0; spread<3; ++spread)
+    for (unsigned bed=0; bed<4; ++bed) {
+        Rig a;
+        a.set(4,0); a.set(0,tonic); a.set(1,style); a.set(2,inv);
+        a.set(3,spread); a.set(5,bed);
+        for (unsigned note=53; note<77; ++note) {
+            require(omniharp::press(a.state,a.c,note,100,a.p));
+            require(a.p.count>=3 && a.p.count<=max_tones);
+            for (u32 j=0; j<a.p.count; ++j)
+                require((0xab5u >> ((a.p.tones[j].pitch+12-tonic)%12)) & 1);
+            require(!a.off(note));
+        }
+    }
+
+    Rig lift;
+    lift.set(4,2); lift.set(2,1);
+    lift.play(53,{60,64,67});
+    require(!std::strcmp(lift.page().text,"CMaj Lift A [1] 5 6 4"));
+    require(!lift.off(53));
+    lift.play(54,{55,59,62}); require(!lift.off(54));
+    lift.play(55,{57,60,64}); require(!lift.off(55));
+    lift.play(56,{53,57,60}); require(!lift.off(56));
+    for (unsigned map=2; map<omniharp::mapCount; ++map)
+    for (unsigned tonic=0; tonic<12; ++tonic)
+    for (unsigned style=0; style<3; ++style) {
+        Rig a;
+        a.set(4,map); a.set(0,tonic); a.set(1,style);
+        for (unsigned n=53; n<77; ++n) {
+            require(omniharp::press(a.state,a.c,n,100,a.p));
+            require(a.p.count>=3);
+            for (u32 j=0; j<a.p.count; ++j)
+                require((0xab5u >> ((a.p.tones[j].pitch+12-tonic)%12)) & 1);
+            require(std::strlen(a.page().text)<sizeof(Display::text));
+            require(!a.off(n));
+        }
+    }
+
+    Rig flow;
+    flow.play(60,{60,64,67}); require(!flow.off(60));
+    flow.play(57,{60,64,69}); require(!std::strcmp(flow.page().text,"AMin/C"));
+    flow.play(53,{60,65,69}); require(!flow.off(53));
+    flow.play(65,{72}); require(!flow.off(65)); require(!flow.off(57));
+    flow.play(53,{60,65,69}); require(!flow.off(53));
+    flow.play(55,{59,62,67}); require(!flow.off(55));
+    flow.play(60,{60,64,67}); require(!flow.off(60));
+    flow.play(61,{60,64,67,71}); require(!flow.off(61));
+
+    // Walk every ordered pair in every key. Bass, backing and all
+    // twelve strings must belong to the same scale under all spreads.
+    for (unsigned tonic=0; tonic<12; ++tonic)
+    for (unsigned spread=0; spread<3; ++spread)
+    for (unsigned from=53; from<65; ++from)
+    for (unsigned to=53; to<65; ++to) {
+        Rig a;
+        a.set(5,3); a.set(0,tonic);
+        a.c.value[3] = spread*0x30000000u;
+        auto in_key = [tonic](unsigned pitch) {
+            return (0xab5u >> ((pitch+12-tonic)%12)) & 1;
+        };
+        require(omniharp::press(a.state,a.c,from,100,a.p));
+        require(!a.off(from));
+        require(omniharp::press(a.state,a.c,to,100,a.p));
+        require(a.p.count == 4 || a.p.count == 5);
+        const Plan bed = a.p;
+        for (u32 j=0; j<bed.count; ++j) require(in_key(bed.tones[j].pitch));
+        int prev = -1;
+        for (unsigned n=65; n<=76; ++n) {
+            require(omniharp::press(a.state,a.c,n,100,a.p));
+            require(a.p.count == 1);
+            int pitch = a.p.tones[0].pitch;
+            require(in_key(pitch) && pitch>prev);
+            if (n-64 < bed.count) require(pitch == bed.tones[n-64].pitch + 12);
+            prev = pitch;
+            require(!a.off(n));
+        }
+        require(!a.off(to));
+    }
+
     Rig r;
+    r.c.value[2] = 0x20000000; // manual root
     require(!omniharp::press(r.state,r.c,52,98,r.p));
     require(!omniharp::press(r.state,r.c,77,98,r.p));
     r.play(65,{}); require(r.off(65));
@@ -47,42 +142,42 @@ int main() {
     require(!r.off(57)); require(!r.off(66));
     require(r.page().lit == (1u<<7));
     require(!r.off(60)); r.play(76,{115}); require(!r.off(76));
-    r.set(7,0); r.play(65,{}); require(r.off(65));
-    r.set(4,7); r.play(59,{59,62,66}); require(!r.off(59));
-    r.set(4,0); r.play(59,{59,62,65}); require(!r.off(59));
-    r.set(1,1); r.play(53,{41}); require(!r.off(53));
-    r.set(1,3); r.set(0,4); r.play(60,{48,60,64,67,71});
-    r.set(2,3); r.play(65,{72,76,79,83});
+    r.extra(3,0); r.play(65,{}); require(r.off(65));
+    r.set(0,7); r.play(60,{55,59,62}); require(!r.off(60));
+    r.set(0,0); r.play(59,{59,62,67}); require(!r.off(59));
+    r.set(5,1); r.play(53,{41}); require(!r.off(53));
+    r.set(5,3); r.extra(0,4); r.play(60,{48,60,64,67,71});
+    r.set(6,3); r.play(65,{72,76,79,83});
     require(r.p.tones[3].delay == 18 && r.p.tones[3].velocity == 70);
     require(!r.off(65)); r.play(68,{83,79,76,72}); require(!r.off(68));
     r.play(76,{107}); require(!r.off(76)); require(!r.off(60));
-    r.set(1,0); r.play(60,{}); r.c.lowest_key = 41;
+    r.set(5,0); r.play(60,{}); r.c.lowest_key = 41;
     require(r.off(60)); require(!r.state.count);
     r.state={}; require(r.page().lit == 0);
 
     Rig v;
-    v.c.shift = 1;
-    require(!std::strcmp(v.page().text,"Root Close"));
-    v.c.shift_value[0] = 0x30000000; // first inversion
+    v.c.shift = 0;
+    require(!std::strcmp(v.page().values[2],"Flow"));
+    v.c.value[2] = 0x40000000; // first inversion
     v.play(60,{64,67,72});
-    v.set(2,1); v.play(65,{76,79,84});
-    v.c.shift_value[1] = 0x40000000;
-    require(!std::strcmp(v.page().text,"1st Open"));
+    v.set(6,1); v.play(65,{76,79,84});
+    v.c.value[3] = 0x40000000;
+    require(!std::strcmp(v.page().values[2],"1st") && !std::strcmp(v.page().values[3],"Open"));
     v.play(68,{96,100,103}); require(!v.off(68));
     require(!v.off(65)); require(!v.off(60));
-    v.set(1,3); v.play(60,{48,64,72,79});
+    v.set(5,3); v.play(60,{48,64,72,79});
     v.c.shift = 0;
     v.play(65,{76,84,91}); require(!v.off(65));
-    v.set(2,2); v.play(67,{91,84,76}); require(!v.off(67));
+    v.set(6,2); v.play(67,{91,84,76}); require(!v.off(67));
     require(!v.off(60));
-    v.c.shift_value[0] = 0x7fffffff;
-    v.c.shift_value[1] = 0x7fffffff;
-    v.c.shift = 1;
-    v.play(60,{48,72,88,91}); require(!std::strcmp(v.page().text,"Oct Wide"));
+    v.c.value[2] = 0x7fffffff;
+    v.c.value[3] = 0x7fffffff;
+    v.c.shift = 0;
+    v.play(60,{48,72,88,91}); require(!std::strcmp(v.page().values[3],"Wide"));
     require(!v.off(60));
-    v.set(0,4); v.play(60,{48,71,84,88,91});
-    require(!std::strcmp(v.page().text,"3rd Wide")); require(!v.off(60));
-    v.c.shift_value[1] = 0x40000000;
+    v.extra(0,4); v.play(60,{48,71,84,88,91});
+    require(!std::strcmp(v.page().values[2],"3rd")); require(!v.off(60));
+    v.c.value[3] = 0x40000000;
     v.play(60,{48,71,76,84,91}); require(!v.off(60));
 
     // Every fixed quality, every root and all twelve strings. Include MIDI
@@ -92,9 +187,9 @@ int main() {
     for (unsigned key=0; key<12; ++key) for (unsigned oct=0; oct<5; ++oct) {
         Rig a;
         a.c.lowest_key=low;
-        a.c.shift_value[0] = inv*0x20000000u;
-        a.c.shift_value[1] = spread*0x30000000u;
-        a.set(0,q); a.set(1,0); a.set(5,oct);
+        a.c.value[2] = ((2*inv+3)*16384/5)<<16;
+        a.c.value[3] = spread*0x30000000u;
+        a.extra(0,q); a.set(5,0); a.extra(1,oct);
         a.play(low+key,{});
         int previous=-1;
         for (unsigned n=low+12; n<low+24; ++n) {

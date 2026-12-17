@@ -1,12 +1,11 @@
-# Omniharp device checks
+# Hardware checks
 
-Pending on OP-XY. Record the firmware and source revision and use a spare project.
+Use a fresh track with a polyphonic patch. Record the build and instrument.
 
-- [ ] Select a polyphonic patch and Omniharp. Check both header pages, encoder clicks, chord names and all 24 markers at the default octave.
-- [ ] Check C, Am, F, G in Auto. Set Key to G and check B minor. Try every fixed shape, including add9 and diminished.
-- [ ] Hold C, then A. Lift A and confirm the strings return to C. Keep a pluck held during the change and check its pitch and release.
-- [ ] Check all four Bed modes with Hold both ways. With Hold off and no root, confirm silent strings.
-- [ ] Brush slowly up and down and alternate at two tempos. Check edge truncation, velocity response, release during a sweep and rapid repeated strokes.
-- [ ] Check octave extremes, low-polyphony stealing and dense two-hand playing. Listen for hung notes or dropouts. Stop playback and switch player.
-- [ ] Record and replay a two-hand phrase, verify MIDI pass-through outside the split, save and reload both pages of controls.
-- [ ] On page 1, check Shift + 1 and 2, the Oct label on triads, all three spreads, stable root bass and unchanged held notes. Verify Root and Close return after reload.
+- [ ] Song starts from any of the 24 keys. Try C A F G, then transpose and repeat.
+- [ ] Try Pop, Soul and Air. Listen to the matching upper variations.
+- [ ] Click an encoder, choose Lift. Play each group of four adjacent keys and check the step and chord readout. Repeat with Dusk.
+- [ ] Verify all four direct performance knobs and two-page header. Compare Flow with manual inversion and all three spreads.
+- [ ] Compare Soft, Soft+B, Chord and Full. Check up, down and alternating brushes, quick releases and overlapping roots at two tempos.
+- [ ] Try Harp with all beds, Shift settings, chord changes and held plucks. Check release, sustain, alternate strokes and return to Song.
+- [ ] Record and replay, change track, save and reload. Check for hanging notes, voice stealing and dropouts. Verify all eight main settings restore.

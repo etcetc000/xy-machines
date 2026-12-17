@@ -2,5 +2,5 @@
   "schema": 1,
   "kind": "player",
   "sdk": "1.16",
-  "description": "Choose chords on the lower octave and brush twelve strings on the upper octave. Play single notes or sweep across the chord."
+  "description": "Play in-key chords across both octaves or explore 48 four-chord phrases with smooth voice leading. Switch to Harp to pick or brush twelve strings."
 }
