@@ -1,0 +1,142 @@
+{
+  "schema": 1,
+  "id": "omniharp",
+  "name": "Omniharp",
+  "press": "page",
+  "parameters": [
+    {
+      "id": "quality",
+      "label": "Chord",
+      "default": 0.05,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          "Auto",
+          "Maj",
+          "Min",
+          "7",
+          "Maj7",
+          "Min7",
+          "Aug",
+          "Dim",
+          "Sus4",
+          "Add9"
+        ]
+      },
+      "display": "enum"
+    },
+    {
+      "id": "backing",
+      "label": "Bed",
+      "default": 0.625,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          "Mute",
+          "Bass",
+          "Chord",
+          "Full"
+        ]
+      },
+      "display": "enum"
+    },
+    {
+      "id": "brush",
+      "label": "Brush",
+      "default": 0.125,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          "Pick",
+          "Up",
+          "Down",
+          "Alt"
+        ]
+      },
+      "display": "enum"
+    },
+    {
+      "id": "pace",
+      "label": "Pace",
+      "default": 0.375,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          "Snap",
+          "Swift",
+          "Lazy",
+          "Slow"
+        ]
+      },
+      "display": "enum"
+    },
+    {
+      "id": "tonic",
+      "label": "Key",
+      "default": 0.041667,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          "C",
+          "Db",
+          "D",
+          "Eb",
+          "E",
+          "F",
+          "Gb",
+          "G",
+          "Ab",
+          "A",
+          "Bb",
+          "B"
+        ]
+      },
+      "display": "enum"
+    },
+    {
+      "id": "register",
+      "label": "Oct",
+      "default": 0.5,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          "-2",
+          "-1",
+          "0",
+          "+1",
+          "+2"
+        ]
+      },
+      "display": "enum"
+    },
+    {
+      "id": "touch",
+      "label": "Touch",
+      "default": 0.5,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          "Soft",
+          "Even",
+          "Hard"
+        ]
+      },
+      "display": "enum"
+    },
+    {
+      "id": "memory",
+      "label": "Hold",
+      "default": 0.75,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          "Off",
+          "On"
+        ]
+      },
+      "display": "enum"
+    }
+  ],
+  "presets": {},
+  "resources": {}
+}

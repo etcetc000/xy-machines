@@ -45,6 +45,9 @@
     },
     {
       "path": "../machines/afterlight"
+    },
+    {
+      "path": "../machines/omniharp"
     }
   ]
 }
