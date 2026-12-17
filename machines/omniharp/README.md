@@ -35,7 +35,26 @@ root and pressed strings. The chord name describes the next pluck.
 | 2 | Touch | Soft reduces string velocity, Even preserves it, Hard brings quiet hits forward. |
 | 2 | Hold | On remembers a chord. Off requires a held root. |
 
-Strings start one octave above the root at Oct 0. Twelve keys give four
+### Voicing on page 1
+
+Hold Shift to see the inversion and spread. Turn **Shift + 1** through Root,
+1st, 2nd and 3rd. Each step moves the lowest note up one octave. On a
+triad, the last position is the whole chord up one octave (Oct).
+Turn **Shift + 2** for Close, Open or Wide. With C major in root position,
+the chord and the first three strings follow these shapes.
+
+| Spread | Notes in the backing chord |
+| --- | --- |
+| Close | C4 E4 G4 |
+| Open | C4 G4 E5 |
+| Wide | C4 E5 G5 |
+
+The remaining strings continue in chord order above the highest voice.
+The bass always stays on the root. Re-strike the lower key to hear the new
+backing. Already held strings keep ringing at their previous pitches.
+Shift settings return to Root and Close on player selection or project load.
+
+In root position, strings start one octave above the root at Oct 0. With Close spacing, twelve keys give four
 repetitions of a triad or three of a four-note chord. Add9 folds the ninth
 into the first octave. Out-of-range notes are skipped. The split follows the
 track octave for live, sequenced and MIDI input. Notes outside it pass through.

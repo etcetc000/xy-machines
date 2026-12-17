@@ -19,6 +19,25 @@ const char* const speeds[] = {"Snap","Swift","Lazy","Slow"};
 const char* const octaves[] = {"-2","-1","0","+1","+2"};
 const char* const touches[] = {"Soft","Even","Hard"};
 
+// Index into the ascending chord, rotating before spacing. Open alternates
+// voices across octaves. Wide separates the bottom voice from the rest.
+// Continue stepwise above the top voice so long sweeps stay in range.
+i32 voicing(const Shape& shape, const Controls& c, u32 index) {
+    const u32 n = shape.size;
+    const u32 spread = choice(c.shift_value[1],3);
+    u32 degree = index;
+    if (spread == 1) {
+        const u8 open3[] = {0,2,4};
+        const u8 open4[] = {0,2,5,7};
+        if (index < n) degree = n == 3 ? open3[index] : open4[index];
+        else degree += n == 3 ? 2 : 4;
+    } else if (spread == 2 && index) {
+        degree += n;
+    }
+    degree += choice(c.shift_value[0],4);
+    return 12*(degree/n) + shape.interval[degree%n];
+}
+
 struct State {
     u8 held[12], count, last; // MIDI note + 1, newest root at the end
     u8 muted[128], strings[128]; // indexed by input note, even after octave shifts
@@ -56,7 +75,7 @@ bool press(State& s, const Controls& c, u32 note, u32 velocity, Plan& plan) {
         const u32 level = (velocity*3+3)/4;
         if (bed == 1 || bed == 3) add(plan,i32(note)-12,level,0);
         if (bed >= 2)
-            for (u32 i=0; i<shape.size; ++i) add(plan,note+shape.interval[i],level,0);
+            for (u32 i=0; i<shape.size; ++i) add(plan,i32(note)+voicing(shape,c,i),level,0);
     } else {
         const u32 root = selected(s,c);
         if (root) {
@@ -74,7 +93,7 @@ bool press(State& s, const Controls& c, u32 note, u32 velocity, Plan& plan) {
             for (u32 i=0; i<(brush ? shape.size : 1u); ++i) {
                 const i32 index = i32(key)-12 + (down ? -i32(i) : i32(i));
                 if (index < 0 || index >= 12) break;
-                const i32 pitch = base + 12*(index/shape.size) + shape.interval[index%shape.size];
+                const i32 pitch = base + voicing(shape,c,u32(index));
                 add(plan,pitch,(level*(10-i)+9)/10,plan.count*pace);
             }
         }
@@ -112,6 +131,14 @@ void display(const State& s, const Controls& c, Display& d) {
         label(d.text,name);
         label(d.text+(name[1] ? 2 : 1),shapes[quality(c,root-1)].name);
     } else label(d.text,"Pick root");
+    if (c.shift) {
+        const char* const positions[] = {"Root ", "1st ", "2nd ", "3rd "};
+        const char* const widths[] = {"Close", "Open", "Wide"};
+        const u32 inv = choice(c.shift_value[0],4);
+        const bool octave = inv == 3 && root && shapes[quality(c,root-1)].size == 3;
+        label(d.text,octave ? "Oct " : positions[inv]);
+        label(d.text+(inv ? 4 : 5),widths[choice(c.shift_value[1],3)]);
+    }
     for (u8 string : s.strings) if (string) d.lit |= 1u << (11+string);
     label(d.values[0],shapes[choice(c.value[0],10)].name);
     label(d.values[1],beds[choice(c.value[1],4)]);

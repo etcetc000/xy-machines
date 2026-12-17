@@ -9,3 +9,4 @@ Pending on OP-XY. Record the firmware and source revision and use a spare projec
 - [ ] Brush slowly up and down and alternate at two tempos. Check edge truncation, velocity response, release during a sweep and rapid repeated strokes.
 - [ ] Check octave extremes, low-polyphony stealing and dense two-hand playing. Listen for hung notes or dropouts. Stop playback and switch player.
 - [ ] Record and replay a two-hand phrase, verify MIDI pass-through outside the split, save and reload both pages of controls.
+- [ ] On page 1, check Shift + 1 and 2, the Oct label on triads, all three spreads, stable root bass and unchanged held notes. Verify Root and Close return after reload.
