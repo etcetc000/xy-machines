@@ -38,6 +38,50 @@ struct Rig {
 };
 
 int main() {
+    // Capture while idle, reopen with default SDK controls and edit relative
+    // to the loaded value, even past the raw selector's end stops.
+    for (unsigned n=0;n<21;++n) {
+        Rig a,b;
+        Update u{};
+        u8 data[7]{}, again[7]{};
+        for (unsigned i=0;i<6;++i)
+            a.extra(omniharp::slots[i],n%omniharp::sizes[i]);
+        require(!omniharp::update(a.state,a.c,u));
+        require(!omniharp::save(a.state,data,6));
+        require(omniharp::save(a.state,data,7)==7);
+        require(!omniharp::load(b.state,data,6));
+        require(omniharp::load(b.state,data,7));
+        a.c.shift=b.c.shift=1;
+        auto x=a.page(), y=b.page();
+        require(!std::memcmp(x.values,y.values,sizeof x.values));
+        a.c.shift=b.c.shift=0;
+        a.set(6,1); b.set(6,1);
+        for (unsigned key : {53u,67u}) {
+            require(omniharp::press(a.state,a.c,key,100,a.p));
+            require(omniharp::press(b.state,b.c,key,100,b.p));
+            require(a.p.count==b.p.count);
+            for (unsigned j=0;j<a.p.count;++j) {
+                const auto t=a.p.tones[j], v=b.p.tones[j];
+                require(t.pitch==v.pitch && t.velocity==v.velocity && t.delay==v.delay);
+            }
+        }
+        omniharp::reset(b.state);
+        require(!b.state.count && !b.state.last);
+        require(omniharp::save(b.state,again,7)==7 && !std::memcmp(data,again,7));
+        for (int step : {1,-1,50,-1,-50,1}) {
+            for (unsigned i=0;i<6;++i) {
+                b.c.shift_turns[omniharp::slots[i]]+=step;
+                int value=data[i+1]+step;
+                data[i+1]=value<0 ? 0 : value>=omniharp::sizes[i] ? omniharp::sizes[i]-1 : value;
+            }
+            require(!omniharp::update(b.state,b.c,u));
+            require(omniharp::save(b.state,again,7)==7 && !std::memcmp(data,again,7));
+        }
+        data[6]=21;
+        require(!omniharp::load(a.state,data,7));
+        again[0]=2;
+        require(!omniharp::load(a.state,again,7));
+    }
     for (unsigned amount=0; amount<=20; ++amount) {
         Rig a;
         a.extra(7,amount);

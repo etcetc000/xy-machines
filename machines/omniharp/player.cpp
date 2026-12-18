@@ -76,7 +76,18 @@ i32 voicing(const Shape& shape, const Controls& c, u32 index, u32 inversion) {
 }
 
 struct Position { u8 inv; i8 shift; };
+// Six meaningful Shift controls, shared by a track's patterns. Top/Hold
+// occupies one selector, just as on the panel. Reserved slots stay unused.
+const u8 slots[] = {0,1,2,3,4,7};
+const u8 sizes[] = {4,5,3,2,10,21};
+struct Settings {
+    u32 turns[6];
+    u8 index[6];
+    bool captured, restored;
+};
+
 struct State {
+    Settings settings;
     Position positions[128];
     i32 previous[4];
     u8 voices;
@@ -87,6 +98,63 @@ struct State {
     u8 played[8], strength, sounding;
     bool down;
 };
+
+// A new player gets the SDK's default Shift words even after project load.
+// Follow relative encoder movement from the restored position, including
+// when the SDK's own selector would already be at a stop.
+u32 setting(const Settings& a, const Controls& c, u32 i) {
+    const u32 k=slots[i], last=sizes[i]-1;
+    if (!a.restored) return choice(c.shift_value[k],sizes[i]);
+    const u32 delta=u32(c.shift_turns[k])-a.turns[i];
+    const u32 pos=a.index[i];
+    if (delta>0x7fffffffu) return 0u-delta>pos ? 0 : pos+delta;
+    return delta>last-pos ? last : pos+delta;
+}
+
+void capture(Settings& a, const Controls& c) {
+    for (u32 i=0;i<6;++i) {
+        a.index[i]=u8(setting(a,c,i));
+        a.turns[i]=u32(c.shift_turns[slots[i]]);
+    }
+    a.captured=true;
+}
+
+Controls effective(const State& s, const Controls& input) {
+    Controls c=input;
+    if (s.settings.restored) for (u32 i=0;i<6;++i)
+        c.shift_value[slots[i]]=i32(((2*setting(s.settings,input,i)+1)*16384/sizes[i])<<16);
+    return c;
+}
+
+bool update(State& s, const Controls& c, Update&) {
+    capture(s.settings,c);
+    return false;
+}
+
+void reset(State& s) {
+    const Settings kept=s.settings;
+    s=State{};
+    s.settings=kept;
+}
+
+u32 save(const State& s, u8* out, u32 capacity) {
+    if (!s.settings.captured || capacity<7) return 0;
+    out[0]=1;
+    for (u32 i=0;i<6;++i) out[i+1]=s.settings.index[i];
+    return 7;
+}
+
+bool load(State& s, const u8* in, u32 size) {
+    if (size!=7 || in[0]!=1) return false;
+    Settings a{};
+    for (u32 i=0;i<6;++i) {
+        if (in[i+1]>=sizes[i]) return false;
+        a.index[i]=in[i+1];
+    }
+    a.captured=a.restored=true;
+    s.settings=a;
+    return true;
+}
 
 struct Chord { i32 base; u32 quality; };
 
@@ -326,7 +394,9 @@ void humanize_stroke(Plan& plan, u32 start, u32 pace, u32 amount, u32 strike) {
     }
 }
 
-bool press(State& s, const Controls& c, u32 note, u32 velocity, Plan& plan) {
+bool press(State& s, const Controls& input, u32 note, u32 velocity, Plan& plan) {
+    capture(s.settings,input);
+    const Controls c=effective(s,input);
     plan.count = 0;
     const u32 key = note - c.lowest_key;
     if (note >= 128 || key >= 24) return false;
@@ -416,7 +486,8 @@ void label(char* dst, const char* src) {
     *dst = 0;
 }
 
-void display(const State& s, const Controls& c, Display& d) {
+void display(const State& s, const Controls& raw, Display& d) {
+    const Controls c=effective(s,raw);
     const u32 root = selected(s,c);
     d.lit = 0;
     if (root) {

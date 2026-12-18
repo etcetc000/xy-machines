@@ -1,4 +1,4 @@
-"""Emit a standalone SDK 1.26 drawn player from the same portable note source."""
+"""Emit a standalone SDK 1.41 drawn player from the same portable note source."""
 from pathlib import Path
 import json
 import shutil
@@ -11,8 +11,9 @@ out.mkdir(parents=True)
 for name in ['machine', 'definition']:
     d = json.loads((src / (name+'.json')).read_text())
     if name == 'machine':
-        d['sdk'] = '1.26'
+        d['sdk'] = '1.41'
     else:
+        d['resources'].update(lifecycle=1,controlUpdates=1,projectState=1)
         d['resources']['display'] = dict(stateBytes=28,stateAlignment=4,paths=4,points=14,nodes=18,texts=27,palette=1)
     (out / (name+'.json')).write_text(json.dumps(d, indent=2)+'\n')
 for name in ['display.h','display.cpp']:

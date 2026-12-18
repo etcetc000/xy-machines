@@ -40,8 +40,11 @@ move pitches outside MIDI range. Release before shifting octaves.
 
 On page 1, hold Shift and turn 1 for Body (Soft, Soft+B, Chord or Full),
 2 for octave, 3 for touch and 4 for a quiet high octave double of the
-lowest chord voice. B adds bass. Shift settings reset on player selection
-and project load. The eight main controls save. If a project used the previous Map and Book controls,
+lowest chord voice. B adds bass. The drawn Favs build (SDK 1.41+) saves all six Shift selectors per instrument
+track with the project. Patterns on a track share them. Top and Hold use
+the same selector. Projects without saved settings start at the defaults.
+The older collection build keeps Shift settings only for the session.
+The eight main controls save per pattern. If a project used the previous Map and Book controls,
 reselect the genre and progression and save again. Their stored positions
 have swapped. Song and Harp work the same across all genres.
 
@@ -54,8 +57,7 @@ On page 2 hold Shift and turn encoder 4 for Humanize (0–100% in 5% steps,
 default 35%). Each brush varies its speed and emphasis across the strings.
 The first string stays on time and the bass stays steady. Try Up with a
 30 ms gap and repeat one chord. Zero Humanize restores even timing.
-Pick and zero Gap bypass Humanize. Like other Shift settings it resets
-when you select the player or load the project.
+Pick and zero Gap bypass Humanize.
 
 In Harp, lower keys select chords and upper keys pluck or brush strings.
 Shift on page 1 gives backing (Mute, Bass, Chord or Full), string octave,

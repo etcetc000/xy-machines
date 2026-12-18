@@ -26,11 +26,12 @@ static void fit(opxy::draw::Text& t, i32 pixels, i32 room) {
         t.scale = room*100*1024/(width*pixels);
 }
 
-void display(DisplayState& d, const State& s, const Controls& c,
+void display(DisplayState& d, const State& s, const Controls& raw,
              const opxy::draw::Input& input, Frame& f) {
     using namespace opxy::draw;
     opxy::player::Display info{};
-    display(s,c,info);
+    const Controls c=effective(s,raw);
+    display(s,raw,info);
     const char* const normal[] = {"key","colour","invert","spread","genre","progression","strum","gap"};
     const char* const extra[] = {"body","oct","touch",harp(c)?"hold":"top",
                                  harp(c)?"shape":"","","","humanize"};
@@ -55,7 +56,7 @@ void display(DisplayState& d, const State& s, const Controls& c,
     const u32 group = pad/8*8;
     char title[16] = {};
     if (root) {
-        Controls plain = c;
+        Controls plain = raw;
         plain.shift = 0;
         if (c.shift) display(s,plain,info);
         for (u32 i=0; i<15 && info.text[i] && info.text[i]!=' '; ++i) title[i]=info.text[i];
