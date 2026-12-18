@@ -22,7 +22,20 @@ const char* const widths[] = {"Close","Open","Wide"};
 const char* const relatives[] = {"C/Am","Db/Bbm","D/Bm","Eb/Cm","E/Dbm","F/Dm","Gb/Ebm","G/Em","Ab/Fm","A/Gbm","Bb/Gm","B/Abm"};
 const char* const beds[] = {"Mute","Bass","Chord","Full"};
 const char* const brushes[] = {"Pick","Up","Down","Alt"};
-const char* const speeds[] = {"Snap","Swift","Lazy","Slow"};
+const char* const speeds[] = {"4ms","12ms","25ms","42ms"};
+
+// One player tick lasts 2500 / bpm_x10 milliseconds. Fall back to the
+// original 120 BPM spacing when stock has no valid tempo to publish.
+u32 tempo_x10(const Controls& c) {
+    return c.bpm_x10 >= 200 && c.bpm_x10 <= 3000 ? c.bpm_x10 : 1200;
+}
+
+u32 strum_steps(const Controls& c) {
+    const u32 ms[] = {4,12,25,42};
+    const u32 tempo = tempo_x10(c);
+    const u32 steps = (ms[choice(c.value[7],4)] * tempo + 1250) / 2500;
+    return steps ? steps : 1;
+}
 const char* const octaves[] = {"-2","-1","0","+1","+2"};
 const char* const touches[] = {"Soft","Even","Hard"};
 
@@ -53,6 +66,7 @@ struct State {
     u8 held[24], count, last; // MIDI note + 1, newest root at the end
     u8 muted[128], strings[128]; // indexed by input note, even after octave shifts
     u32 strike;
+    u16 onset[8];
     u8 played[8], strength, sounding;
     bool down;
 };
@@ -132,9 +146,9 @@ const Map maps[] = {
 const u32 mapCount = 18;
 const char* const books[] = {"Beats","Soul","Core","Film"};
 u32 mapping(const Controls& c) {
-    const u32 slot = choice(c.value[4],mapCount);
+    const u32 slot = choice(c.value[5],mapCount);
     const u32 offsets[] = {16,32,0,48};
-    return slot < 2 ? slot : slot + offsets[choice(c.value[5],4)];
+    return slot < 2 ? slot : slot + offsets[choice(c.value[4],4)];
 }
 bool harp(const Controls& c) { return mapping(c) == 1; }
 u32 manual(const Controls& c) { return harp(c) ? choice(c.shift_value[4],10) : 0; }
@@ -155,7 +169,7 @@ Chord chord(const Controls& c, u32 note) {
     const bool upper = !harp(c) && note >= c.lowest_key+12;
     // Repeated degrees in vamps get a response on alternating steps.
     // Soul favours sevenths, Film adds suspended & added tones.
-    const u32 book = choice(c.value[5],4);
+    const u32 book = choice(c.value[4],4);
     u32 colour = upper ? 1 : 0;
     if (map>=2) {
         if (book==1 && (pad%4==0 || pad%4==2)) colour+=1;
@@ -232,8 +246,7 @@ bool press(State& s, const Controls& c, u32 note, u32 velocity, Plan& plan) {
     const u32 key = note - c.lowest_key;
     if (note >= 128 || key >= 24) return false;
     const u32 brush = choice(c.value[6],4);
-    const u32 delays[] = {2,6,12,20};
-    const u32 pace = delays[choice(c.value[7],4)];
+    const u32 pace = strum_steps(c);
     if (key < 12 || !harp(c)) {
         for (u32 i=0; i<s.count; ++i) if (s.held[i] == note+1) return true;
         if (s.count == 24) return false;
@@ -284,7 +297,11 @@ bool press(State& s, const Controls& c, u32 note, u32 velocity, Plan& plan) {
         }
     }
     s.sounding = u8(plan.count);
-    for (u32 i=0; i<plan.count; ++i) s.played[i] = plan.tones[i].pitch;
+    const u32 tempo = tempo_x10(c);
+    for (u32 i=0; i<plan.count; ++i) {
+        s.played[i] = plan.tones[i].pitch;
+        s.onset[i] = u16((plan.tones[i].delay * 2560u + tempo/2) / tempo);
+    }
     s.strength = u8(velocity);
     ++s.strike;
     s.muted[note] = !plan.count;
@@ -369,10 +386,10 @@ void display(const State& s, const Controls& c, Display& d) {
     label(d.values[1],manual(c) ? shapes[manual(c)].name : styles[choice(c.value[1],3)]);
     label(d.values[2],positions[choice(c.value[2],5)]);
     label(d.values[3],widths[choice(c.value[3],3)]);
-    label(d.values[4],maps[mapping(c)].name);
+    label(d.values[5],maps[mapping(c)].name);
     const u32 bed = choice(c.shift_value[0],4);
     const char* const songBeds[] = {"Soft","Soft+B","Chord","Full"};
-    label(d.values[5],books[choice(c.value[5],4)]);
+    label(d.values[4],books[choice(c.value[4],4)]);
     if (c.shift) {
         label(d.values[0],harp(c) ? beds[bed] : songBeds[bed]);
         label(d.values[1],octaves[choice(c.shift_value[1],5)]);

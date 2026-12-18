@@ -19,10 +19,10 @@ back to Plain. Black keys add colour. All 24 keys work independently.
 
 | Knob | Page 1 | Page 2 |
 | --- | --- | --- |
-| 1 | Key sets the song key | Map selects Song, Harp or one of 16 banks |
-| 2 | Mood gives simple triads, richer sevenths or airy added tones | Book swaps the 16 banks. Song and Harp stay the same |
+| 1 | Key sets the song key | Genre selects Beats, Soul, Core or Film |
+| 2 | Mood gives simple triads, richer sevenths or airy added tones | Progression selects Song, Harp or one of 16 banks in that genre |
 | 3 | Shape selects Flow, root position or a manual inversion | Brush plays together, up, down or alternating |
-| 4 | Space opens up the chord | Speed sets the gap between brushed notes |
+| 4 | Space opens up the chord | Strum sets the gap between notes to 4, 12, 25 or 42 ms |
 
 Click an encoder to change pages. Flow keeps the chord voices near the last
 chord. Slash notes show the bottom voice. The separate bass follows the
@@ -36,8 +36,13 @@ fall outside MIDI range. Use a middle octave and release before shifting.
 On page 1, hold Shift and turn 1 for Body (Soft, Soft+B, Chord or Full),
 2 for octave, 3 for touch and 4 for a quiet high octave double of the
 lowest chord voice. B adds bass. Shift settings reset on player selection
-and project load. The eight main controls save. Slot 6 now stores Book.
-A previous Chord backing setting maps to Core.
+and project load. The eight main controls save. If a project used the previous Map and Book controls,
+reselect the genre and progression and save again. Their stored positions
+have swapped. Song and Harp work the same across all genres.
+
+Strum is a time target. Each gap is rounded to the closest player tick
+(minimum one tick). At 120 BPM a tick takes about 2.08 ms. If tempo is
+unavailable the player assumes 120 BPM. Pick plays simultaneously.
 
 In Harp, lower keys select chords and upper keys pluck or brush strings.
 Shift on page 1 gives backing (Mute, Bass, Chord or Full), string octave,
@@ -47,8 +52,8 @@ with a fixed chord shape on literal chromatic roots outside the scale lock.
 
 ## Find a progression
 
-Page 2, first choose Lift with knob 1 and Core with knob 2. Play the first
-four adjacent keys F, F#, G, G# to get C, G, Am, F. Switch Book to Beats
+Page 2, choose Core with knob 1, then Lift with knob 2. Play the first
+four adjacent keys F, F#, G, G# to get C, G, Am, F. Switch Genre to Beats
 for BoomBap, Soul for Neo or Film for Score. The next four keys give B,
 and the last four C. The upper octave offers a different colour on the
 same progression. Control the timing, repeat or skip steps freely.
@@ -59,7 +64,7 @@ harmonic starting points. You supply the groove, patch and rhythm.
 
 ### Core
 
-| Map | A | B | C |
+| Progression | A | B | C |
 | --- | --- | --- | --- |
 | Lift | 1564 | 6415 | 4251 |
 | Dusk | 6451 | 6345 | 2456 |
@@ -80,7 +85,7 @@ harmonic starting points. You supply the groove, patch and rhythm.
 
 ### Beats
 
-| Map | A | B | C |
+| Progression | A | B | C |
 | --- | --- | --- | --- |
 | BoomBap | 6262 | 6463 | 3626 |
 | LoFi | 4262 | 3624 | 2425 |
@@ -101,7 +106,7 @@ harmonic starting points. You supply the groove, patch and rhythm.
 
 ### Soul
 
-| Map | A | B | C |
+| Progression | A | B | C |
 | --- | --- | --- | --- |
 | Neo | 4362 | 3621 | 2513 |
 | Slow | 1362 | 4321 | 6215 |
@@ -122,7 +127,7 @@ harmonic starting points. You supply the groove, patch and rhythm.
 
 ### Film
 
-| Map | A | B | C |
+| Progression | A | B | C |
 | --- | --- | --- | --- |
 | Score | 1643 | 6413 | 4351 |
 | Pines | 1463 | 4136 | 6314 |

@@ -16,12 +16,12 @@ struct Rig {
         c.shift_value[k] = ((2*index+1)*16384/counts[k]) << 16;
     }
     void set(unsigned k, unsigned index) {
-        const unsigned counts[] = {12,3,5,3,omniharp::mapCount,4,4,4};
+        const unsigned counts[] = {12,3,5,3,4,omniharp::mapCount,4,4};
         c.value[k] = ((2*index+1)*16384/counts[k]) << 16;
     }
     Rig() {
-        c.lowest_key = 53; set(4,1);
-        set(5,2); extra(0,2); set(7,1); extra(1,2); extra(2,1); extra(3,1);
+        c.lowest_key = 53; set(5,1);
+        set(4,2); extra(0,2); set(7,1); extra(1,2); extra(2,1); extra(3,1);
     }
     void play(unsigned n, std::initializer_list<int> pitches) {
         require(omniharp::press(state,c,n,100,p));
@@ -40,7 +40,7 @@ struct Rig {
 int main() {
     // Song starts on either half and transposes the same physical shapes.
     Rig song;
-    song.set(4,0);
+    song.set(5,0);
     song.play(72,{60,64,67,71});
     require(song.page().lit == (1u<<19));
     require(!song.off(72));
@@ -53,7 +53,7 @@ int main() {
     for (unsigned spread=0; spread<3; ++spread)
     for (unsigned bed=0; bed<4; ++bed) {
         Rig a;
-        a.set(4,0); a.set(0,tonic); a.set(1,style); a.set(2,inv);
+        a.set(5,0); a.set(0,tonic); a.set(1,style); a.set(2,inv);
         a.set(3,spread); a.extra(0,bed);
         for (unsigned note=53; note<77; ++note) {
             require(omniharp::press(a.state,a.c,note,100,a.p));
@@ -65,7 +65,7 @@ int main() {
     }
 
     Rig lift;
-    lift.set(4,2); lift.set(2,1);
+    lift.set(5,2); lift.set(2,1);
     lift.play(53,{60,64,67});
     require(!std::strcmp(lift.page().text,"CMaj Lift A [1] 5 6 4"));
     require(!lift.off(53));
@@ -77,7 +77,7 @@ int main() {
     for (unsigned tonic=0; tonic<12; ++tonic)
     for (unsigned style=0; style<3; ++style) {
         Rig a;
-        a.set(5,book); a.set(4,map); a.set(0,tonic); a.set(1,style);
+        a.set(4,book); a.set(5,map); a.set(0,tonic); a.set(1,style);
         for (unsigned n=53; n<77; ++n) {
             require(omniharp::press(a.state,a.c,n,100,a.p));
             require(a.p.count>=3);
@@ -89,11 +89,30 @@ int main() {
     }
 
     Rig expressive;
-    expressive.set(4,0); expressive.extra(1,3); expressive.extra(3,0);
+    expressive.set(5,0); expressive.extra(1,3); expressive.extra(3,0);
     expressive.play(60,{72,76,79,84});
     expressive.c.shift=1;
     require(!std::strcmp(expressive.page().values[3],"Double"));
     require(!expressive.off(60));
+    for (unsigned tempo : {200u,600u,900u,1200u,1780u,2400u,3000u}) {
+        for (unsigned speed=0; speed<4; ++speed) {
+            Rig t;
+            t.c.bpm_x10=tempo;
+            t.set(4,0); t.set(5,2); t.set(6,1); t.set(7,speed);
+            require(!std::strcmp(t.page().values[4],"Beats"));
+            require(!std::strcmp(t.page().values[5],"BoomBap"));
+            const unsigned times[]={4,12,25,42};
+            unsigned ticks=(times[speed]*tempo+1250)/2500;
+            if (!ticks) ticks=1;
+            require(omniharp::press(t.state,t.c,53,100,t.p));
+            require(t.p.count>=3);
+            for (unsigned j=0;j<t.p.count;++j) {
+                require(t.p.tones[j].delay==j*ticks);
+                require(t.state.onset[j]==(j*ticks*2560+tempo/2)/tempo);
+            }
+        }
+    }
+
     Rig flow;
     flow.play(60,{60,64,67}); require(!flow.off(60));
     flow.play(57,{60,64,69}); require(!std::strcmp(flow.page().text,"AMin/C"));

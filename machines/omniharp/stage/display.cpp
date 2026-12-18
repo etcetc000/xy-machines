@@ -6,28 +6,48 @@ void display_reset(DisplayState& d) {
     d.age = 800;
 }
 
+// Conservative advances in hundredths of an em for the player alphabet.
+// Shrink only where needed, including accidentals and slash chords.
+static void fit(opxy::draw::Text& t, i32 pixels, i32 room) {
+    i32 width=0;
+    for (u32 j=0; t.chars[j]; ++j) {
+        const char ch=t.chars[j];
+        if (ch=='i'||ch=='l'||ch=='j'||ch=='/'||ch==' ') width+=30;
+        else if (ch=='r'||ch=='t'||ch=='f') width+=36;
+        else if (ch=='W') width+=105;
+        else if (ch=='M'||ch=='m'||ch=='w') width+=95;
+        else if (ch=='s'||ch=='z') width+=50;
+        else if (ch=='1') width+=45;
+        else if (ch>='a'&&ch<='z') width+=60;
+        else if (ch>='0'&&ch<='9') width+=58;
+        else width+=78;
+    }
+    if (width*pixels*t.scale > room*100*1024)
+        t.scale = room*100*1024/(width*pixels);
+}
+
 void display(DisplayState& d, const State& s, const Controls& c,
              const opxy::draw::Input& input, Frame& f) {
     using namespace opxy::draw;
     opxy::player::Display info{};
     display(s,c,info);
-    const char* const normal[] = {"key","mood","shape","space","map","book","brush","speed"};
+    const char* const normal[] = {"key","mood","shape","space","genre","progression","brush","strum"};
     const char* const extra[] = {"body","oct","touch",harp(c)?"hold":"top",
                                  harp(c)?"shape":"","","",""};
     if (c.shift) for (u32 i=5;i<8;++i) info.values[i][0]=0;
     page_header(d.header,input,f,c.shift ? extra : normal,info.values,4);
 
-    // Keep each caption inside its 60 px half-column, including long bank names.
-    for (u32 slot=4; slot<=12; slot+=8) for (u32 col=0; col<4; ++col) {
-        Text& t=f.texts[slot+col];
-        i32 width=0;
-        for (u32 j=0; t.chars[j]; ++j) {
-            const char ch=t.chars[j];
-            width += ch=='i'||ch=='l'||ch=='/' ? 6 :
-                     ch=='M'||ch=='W'||ch=='m'||ch=='w' ? 18 :
-                     ch>='A'&&ch<='Z' ? 15 : 12;
+    // The title and value each own 60 px. The helper moves the active
+    // row between slots during page changes. Fit both rows every frame.
+    for (u32 slot=0; slot<16; ++slot) {
+        Text& t=f.texts[slot];
+        const i32 pixels = slot<4 || (slot>=8 && slot<12) ? 10 : slot<8 ? 20 : 13;
+        fit(t,pixels,52);
+        // Reserve room below both active baselines for g, j, p and y.
+        if (slot>=4 && slot<8) {
+            if (t.scale>880) t.scale=880;
+            t.y-=2*unit;
         }
-        if (width>54) t.scale=t.scale*54/width;
     }
     const u32 root = selected(s,c);
     const u32 map = mapping(c);
@@ -40,9 +60,8 @@ void display(DisplayState& d, const State& s, const Controls& c,
         if (c.shift) display(s,plain,info);
         for (u32 i=0; i<15 && info.text[i] && info.text[i]!=' '; ++i) title[i]=info.text[i];
     } else label(title,names[choice(c.value[0],12)]);
-    u32 count=0;
-    while(title[count]) ++count;
-    text(f,16,14*unit,97*unit,count>7 ? 630 : count>5 ? 795 : unit,title);
+    text(f,16,14*unit,97*unit,unit,title);
+    fit(f.texts[16],26,120);
     char phrase[12]={};
     label(phrase,maps[map].name);
     if (map>=2) {
@@ -52,6 +71,7 @@ void display(DisplayState& d, const State& s, const Controls& c,
         phrase[i]=char('A'+pad/4);
     }
     text(f,17,15*unit,132*unit,unit,phrase);
+    fit(f.texts[17],15,118);
     for (u32 i=0;i<4;++i) {
         char number[2]={map>=2 ? maps[map].degrees[group+i] : ' ',0};
         const char* tone = i<s.voices ? names[(s.previous[i]+144)%12] : "";
@@ -69,9 +89,7 @@ void display(DisplayState& d, const State& s, const Controls& c,
     for (u32 i=0;i<4;++i) {
         const i32 string = (s.played[i]+24-4)%24;
         const i32 x=166+12*string, y=128+string;
-        const i32 lag[] = {4,12,25,42};
-        const i32 delay = choice(c.value[6],4) ? lag[choice(c.value[7],4)] : 0;
-        const i32 age=d.age-i32(i)*delay;
+        const i32 age=d.age-i32(s.onset[i]);
         const bool active=i<n && age>=0;
         const i32 left=active && age<520 && !input.reduced_motion ? 520-age : 0;
         const i32 amp=left ? wave[((age/13)+3+i*5)%12]*left*(s.strength+32)/5600 : 0;

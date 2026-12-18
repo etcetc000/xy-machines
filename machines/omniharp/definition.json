@@ -72,8 +72,23 @@
       "display": "enum"
     },
     {
+      "id": "book",
+      "label": "Genre",
+      "default": 0.625,
+      "mapping": {
+        "kind": "enum",
+        "labels": [
+          "Beats",
+          "Soul",
+          "Core",
+          "Film"
+        ]
+      },
+      "display": "enum"
+    },
+    {
       "id": "layout",
-      "label": "Map",
+      "label": "Prog",
       "default": 0.0277778,
       "mapping": {
         "kind": "enum",
@@ -101,21 +116,6 @@
       "display": "enum"
     },
     {
-      "id": "book",
-      "label": "Book",
-      "default": 0.625,
-      "mapping": {
-        "kind": "enum",
-        "labels": [
-          "Beats",
-          "Soul",
-          "Core",
-          "Film"
-        ]
-      },
-      "display": "enum"
-    },
-    {
       "id": "brush",
       "label": "Brush",
       "default": 0.125,
@@ -132,15 +132,15 @@
     },
     {
       "id": "pace",
-      "label": "Speed",
+      "label": "Strum",
       "default": 0.375,
       "mapping": {
         "kind": "enum",
         "labels": [
-          "Snap",
-          "Swift",
-          "Lazy",
-          "Slow"
+          "4ms",
+          "12ms",
+          "25ms",
+          "42ms"
         ]
       },
       "display": "enum"
