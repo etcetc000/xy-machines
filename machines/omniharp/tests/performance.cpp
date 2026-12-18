@@ -12,7 +12,7 @@ struct Rig {
     Controls c{};
     Plan p{};
     void extra(unsigned k, unsigned index) {
-        const unsigned counts[] = {4,5,3,2,10};
+        const unsigned counts[] = {4,5,3,2,10,2,2,21};
         c.shift_value[k] = ((2*index+1)*16384/counts[k]) << 16;
     }
     void set(unsigned k, unsigned index) {
@@ -38,6 +38,50 @@ struct Rig {
 };
 
 int main() {
+    for (unsigned amount=0; amount<=20; ++amount) {
+        Rig a;
+        a.extra(7,amount);
+        a.c.shift=1;
+        char label[8];
+        std::snprintf(label,sizeof label,"%u%%",amount*5);
+        require(!std::strcmp(a.page().values[7],label));
+        for (unsigned gap : {0u,1u,6u,50u})
+        for (unsigned tempo : {200u,1200u,3000u})
+        for (unsigned brush=0; brush<4; ++brush)
+        for (unsigned vel : {1u,100u,127u})
+        for (unsigned mode : {0u,1u,2u}) {
+            Rig b;
+            b.set(5,mode); b.set(7,gap); b.set(6,brush); b.extra(0,3);
+            b.c.bpm_x10=tempo;
+            if (mode==1) require(omniharp::press(b.state,b.c,53,vel,b.p));
+            Rig h=b;
+            h.extra(7,amount);
+            unsigned note=mode==1 ? 70 : 60;
+            require(omniharp::press(b.state,b.c,note,vel,b.p));
+            require(omniharp::press(h.state,h.c,note,vel,h.p));
+            require(h.p.count==b.p.count);
+            for (unsigned j=0;j<h.p.count;++j) {
+                const auto t=h.p.tones[j], ref=b.p.tones[j];
+                require(t.pitch==ref.pitch && t.velocity && t.velocity<=127);
+                if (!amount || !gap || !brush || (!j && mode!=1))
+                    require(t.delay==ref.delay && t.velocity==ref.velocity);
+                if (!ref.delay) require(!t.delay);
+                else require(j && t.delay>h.p.tones[j-1].delay);
+            }
+        }
+    }
+    Rig repeat;
+    repeat.set(5,0); repeat.set(6,1); repeat.set(7,15); repeat.extra(7,7);
+    bool timing=false, dynamics=false;
+    for (unsigned n=0;n<16;++n) {
+        const auto previous=repeat.p.tones[2];
+        repeat.play(72,{60,62,64,69});
+        const auto t=repeat.p.tones[2];
+        timing |= n && t.delay!=previous.delay;
+        dynamics |= n && t.velocity!=previous.velocity;
+        repeat.off(72);
+    }
+    require(timing && dynamics);
     // Song starts on either half and transposes the same physical shapes.
     Rig song;
     song.set(5,0);

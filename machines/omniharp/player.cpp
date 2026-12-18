@@ -44,12 +44,12 @@ u32 strum_delay(u32 gap, u32 index) {
     return gap && ticks<index ? index : ticks;
 }
 
-void gap_label(char* out, u32 ms) {
+void amount_label(char* out, u32 ms, bool percent) {
     if (ms>=100) *out++='1';
     if (ms>=10) *out++=char('0'+ms/10%10);
     *out++=char('0'+ms%10);
-    *out++='m';
-    *out++='s';
+    if (percent) *out++='%';
+    else { *out++='m'; *out++='s'; }
     *out=0;
 }
 
@@ -291,6 +291,41 @@ void add(Plan& plan, i32 pitch, u32 velocity, u32 delay) {
     plan.tones[plan.count++] = Tone{u8(pitch),u8(velocity),u16(delay)};
 }
 
+u32 humanize(const Controls& c) {
+    return 5*choice(c.shift_value[7],21);
+}
+
+// Per-stroke seed. Use high bits for independent, bounded string deviations.
+i32 variation(u32& seed) {
+    seed = seed*1664525u+1013904223u;
+    return i32(seed>>27)-16;
+}
+
+void humanize_stroke(Plan& plan, u32 start, u32 pace, u32 amount, u32 strike) {
+    if (!amount || !pace || plan.count<=start+1) return;
+    u32 seed = (strike+1)*2654435769u;
+    const i32 sweep = variation(seed);
+    const i32 accent = variation(seed)/2;
+    u32 elapsed = 0, last = 0;
+    for (u32 i=start; i<plan.count; ++i) {
+        Tone& tone = plan.tones[i];
+        const i32 index = i32(i-start);
+        if (index) {
+            // Centre the speed curve across the gaps. A little independent
+            // jitter keeps consecutive strokes from tracing the same arc.
+            const i32 curve = 2*index-i32(plan.count-start);
+            const i32 delta = (sweep*curve/3 + variation(seed))*i32(amount)/100;
+            elapsed += pace*u32(100+delta);
+            const u32 ticks = (elapsed+125000)/250000;
+            last = ticks>last ? ticks : last+1;
+            tone.delay = u16(last);
+        }
+        const i32 weight = accent+variation(seed)+6-3*index;
+        const i32 v = (tone.velocity*(10000+weight*i32(amount))+5000)/10000;
+        tone.velocity = u8(v<1 ? 1 : v>127 ? 127 : v);
+    }
+}
+
 bool press(State& s, const Controls& c, u32 note, u32 velocity, Plan& plan) {
     plan.count = 0;
     const u32 key = note - c.lowest_key;
@@ -316,6 +351,7 @@ bool press(State& s, const Controls& c, u32 note, u32 velocity, Plan& plan) {
             const bool sweep = !harp(c) && brush;
             const bool down = sweep && (brush == 2 || (brush == 3 && s.down));
             if (sweep && brush == 3) s.down = !s.down;
+            const u32 start = plan.count;
             for (u32 i=0; i<shape.size; ++i)
                 add(plan,lift+s.previous[down ? shape.size-1-i : i],level,sweep ? strum_delay(pace,i) : 0);
             // Double the lowest chord voice above the highest, never in unison.
@@ -324,6 +360,7 @@ bool press(State& s, const Controls& c, u32 note, u32 velocity, Plan& plan) {
                 while (top <= s.previous[shape.size-1]) top += 12;
                 add(plan,lift+top,(level+1)/2,sweep ? strum_delay(pace,shape.size) : 0);
             }
+            if (sweep) humanize_stroke(plan,start,pace,humanize(c),s.strike);
         }
     } else {
         const u32 root = selected(s,c);
@@ -344,6 +381,7 @@ bool press(State& s, const Controls& c, u32 note, u32 velocity, Plan& plan) {
                 const i32 pitch = base + voicing(shape,c,u32(index),pos.inv);
                 add(plan,pitch,(level*(10-i)+9)/10,strum_delay(pace,plan.count));
             }
+            if (brush) humanize_stroke(plan,0,pace,humanize(c),s.strike);
         }
     }
     s.sounding = u8(plan.count);
@@ -452,6 +490,6 @@ void display(const State& s, const Controls& c, Display& d) {
         label(d.values[4],harp(c) ? shapes[manual(c)].name : "-");
     }
     label(d.values[6],brushes[choice(c.value[6],4)]);
-    gap_label(d.values[7],gap_ms(c));
+    amount_label(d.values[7],c.shift ? humanize(c) : gap_ms(c),c.shift);
 }
 }

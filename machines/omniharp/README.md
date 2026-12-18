@@ -50,6 +50,13 @@ rounded from the start of the chord to the nearest player tick, with a
 minimum of one tick between notes for positive settings. At 120 BPM a tick takes about 2.08 ms. If tempo is
 unavailable the player assumes 120 BPM. Pick plays simultaneously.
 
+On page 2 hold Shift and turn encoder 4 for Humanize (0–100% in 5% steps,
+default 35%). Each brush varies its speed and emphasis across the strings.
+The first string stays on time and the bass stays steady. Try Up with a
+30 ms gap and repeat one chord. Zero Humanize restores even timing.
+Pick and zero Gap bypass Humanize. Like other Shift settings it resets
+when you select the player or load the project.
+
 In Harp, lower keys select chords and upper keys pluck or brush strings.
 Shift on page 1 gives backing (Mute, Bass, Chord or Full), string octave,
 touch and Hold. Hold remembers the last chord. Releasing a newer key

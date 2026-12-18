@@ -33,8 +33,8 @@ void display(DisplayState& d, const State& s, const Controls& c,
     display(s,c,info);
     const char* const normal[] = {"key","colour","invert","spread","genre","progression","strum","gap"};
     const char* const extra[] = {"body","oct","touch",harp(c)?"hold":"top",
-                                 harp(c)?"shape":"","","",""};
-    if (c.shift) for (u32 i=5;i<8;++i) info.values[i][0]=0;
+                                 harp(c)?"shape":"","","","humanize"};
+    if (c.shift) for (u32 i=5;i<7;++i) info.values[i][0]=0;
     page_header(d.header,input,f,c.shift ? extra : normal,info.values,4);
 
     // The title and value each own 60 px. The helper moves the active
