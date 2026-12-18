@@ -1,35 +1,40 @@
 # Omniharp
 
-Select a polyphonic instrument and choose Omniharp under Players. The
-instrument sets the sound. Omniharp chooses notes. For a project made with
-the experimental split-only version, reselect the player on a fresh track.
-The eight saved control slots have changed.
+Choose a polyphonic patch, select Omniharp under Players and start in Song.
+The track supplies the sound. Set Key manually to match your song. Brain
+does not send its current key directly to this player.
 
-## Play a song
+## Play by feel
 
-Choose Song and try C, A, F, G on the lower keyboard. In C major this
-gives C, Am, F, G. Change Key to transpose without changing fingering.
-The header pairs each major key with its relative minor. Set your song key
-manually. This player has no direct access to Brain.
+Start at the leftmost F. Try F, D, G, B on the white keys for C, Am, F, G
+in C major. Land on the white C for a softer resolution. Transposing Key
+keeps all the fingerings. In Song the white keys always have the same roles.
 
-Repeat on the upper octave to move from Plain to Rich, Rich to Air or Air
-back to Plain. Black keys add colour. All 24 keys work independently.
+| Key | F | G | A | B | C | D | E |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Role | Home | Lift | Mediant | Tension | Resolve | Relative minor | Turnaround |
+| C, Plain | C | F | Em | G | C6 | Am | Dm |
 
-## Knobs
+The lower black keys give Cmaj7, Fmaj7, Dm7, Am7 and G7 in order.
+The second octave repeats the same roots with a different colour.
+Root is the new default. If an existing track still shows Flow, turn
+knob 3 to Root for repeatable pitches. Saved knob positions are preserved,
+but Song and named progressions have new mappings, including recorded keys.
+
+## Controls
 
 | Knob | Page 1 | Page 2 |
 | --- | --- | --- |
-| 1 | Key sets the song key | Genre selects Beats, Soul, Core or Film |
-| 2 | Mood gives simple triads, richer sevenths or airy added tones | Progression selects Song, Harp or one of 16 banks in that genre |
-| 3 | Shape selects Flow, root position or a manual inversion | Brush plays together, up, down or alternating |
-| 4 | Space opens up the chord | Strum sets the gap between notes to 4, 12, 25 or 42 ms |
+| 1 | Key transposes the whole layout | Genre selects Beats, Soul, Core or Film |
+| 2 | Colour cycles Plain, Rich and Air | Prog selects Song, Harp or one of 16 tunes per genre |
+| 3 | Invert selects Flow, Root or a fixed inversion | Strum chooses Pick, Up, Down or Alt |
+| 4 | Spread selects Close, Open or Wide | Gap targets 4, 12, 25 or 42 ms |
 
-Click an encoder to change pages. Flow keeps the chord voices near the last
-chord. Slash notes show the bottom voice. The separate bass follows the
-mapped root. Third inversion on a triad raises it an octave. Close, Open
-and Wide on C major in root position give C4 E4 G4, C4 G4 E5 and C4 E5 G5.
-Re-strike to hear edits. Hold through a brush. Very high and low notes can
-fall outside MIDI range. Use a middle octave and release before shifting.
+Click an encoder to change pages. Re-strike after edits. Flow chooses
+inversions near the previous chord. Slash notes show the bottom voice
+of the chord. An optional bass follows its root. Third inversion of a
+triad raises it an octave. Hold through a strum. Extreme octaves can
+move pitches outside MIDI range. Release before shifting octaves.
 
 ## Shift
 
@@ -40,7 +45,7 @@ and project load. The eight main controls save. If a project used the previous M
 reselect the genre and progression and save again. Their stored positions
 have swapped. Song and Harp work the same across all genres.
 
-Strum is a time target. Each gap is rounded to the closest player tick
+Gap is a time target. Each gap is rounded to the closest player tick
 (minimum one tick). At 120 BPM a tick takes about 2.08 ms. If tempo is
 unavailable the player assumes 120 BPM. Pick plays simultaneously.
 
@@ -50,101 +55,108 @@ touch and Hold. Hold remembers the last chord. Releasing a newer key
 restores the older held root. On page 2, Shift + 1 in Harp overrides Auto
 with a fixed chord shape on literal chromatic roots outside the scale lock.
 
-## Find a progression
+## Play a progression
 
-Page 2, choose Core with knob 1, then Lift with knob 2. Play the first
-four adjacent keys F, F#, G, G# to get C, G, Am, F. Switch Genre to Beats
-for BoomBap, Soul for Neo or Film for Score. The next four keys give B,
-and the last four C. The upper octave offers a different colour on the
-same progression. Control the timing, repeat or skip steps freely.
+Choose Core and Lift on page 2. Play adjacent keys including the black
+keys, left to right. The first eight keys (F through C) give the opening
+phrase A. The next eight (C# through G#) answer it with B. Play both
+for a 16-step arc, or loop either half. The final eight (A through E)
+revisit A with a different colour. Each key always addresses one step.
+Jump anywhere, skip, hold or repeat. There is no advancing clock.
 
-Each digit is a scale degree in the chosen major key. 1 to 6 in C map
-to C, Dm, Em, F, G and Am before colouring. The genre names describe
-harmonic starting points. You supply the groove, patch and rhythm.
+The zither page shows the current chord, phrase and step, with two rows
+of four chord roots. A small m identifies minor roots. The dot marks
+your step and the strip under the instrument shows the physical key.
+Try Rich with Soul for ninths, Air for suspended and added notes, or
+open the spread and change the strum direction to bring out a new top line.
+All named progressions stay in the selected major scale or its relative minor.
+
+Digits give scale degrees. In C major, 1 through 6 are C, Dm, Em, F, G and Am
+before colouring. The final eight keys share the first column's roots.
 
 ### Core
 
-| Progression | A | B | C |
-| --- | --- | --- | --- |
-| Lift | 1564 | 6415 | 4251 |
-| Dusk | 6451 | 6345 | 2456 |
-| Soul | 2516 | 3625 | 4516 |
-| Home | 1451 | 1645 | 2451 |
-| Rain | 6435 | 4265 | 3256 |
-| Glow | 4365 | 1436 | 2351 |
-| Orbit | 1625 | 1364 | 3251 |
-| Deep | 6256 | 4635 | 2436 |
-| Bloom | 4156 | 5146 | 4325 |
-| Night | 6543 | 6423 | 4536 |
-| Float | 1345 | 3241 | 6251 |
-| Drive | 5145 | 6154 | 2565 |
-| Ease | 1425 | 1432 | 6254 |
-| Amber | 3641 | 4263 | 2536 |
-| Wave | 4561 | 5416 | 3254 |
-| Haze | 2463 | 4152 | 5362 |
+| Tune | A | B |
+| --- | --- | --- |
+| Lift | 15641255 | 64154251 |
+| Dusk | 64516345 | 64154236 |
+| Soul | 25163625 | 14564251 |
+| Home | 14511645 | 34162451 |
+| Rain | 64354265 | 63414236 |
+| Glow | 43651436 | 42153645 |
+| Orbit | 16251364 | 32564251 |
+| Deep | 62564635 | 64152436 |
+| Bloom | 41565146 | 43251641 |
+| Night | 65436423 | 45365423 |
+| Float | 13453245 | 62514251 |
+| Drive | 51456154 | 25651434 |
+| Ease | 14251432 | 62543251 |
+| Amber | 36414263 | 25365425 |
+| Wave | 45615416 | 32541251 |
+| Haze | 24634152 | 53624515 |
 
 ### Beats
 
-| Progression | A | B | C |
-| --- | --- | --- | --- |
-| BoomBap | 6262 | 6463 | 3626 |
-| LoFi | 4262 | 3624 | 2425 |
-| Dilla | 2636 | 4643 | 3632 |
-| Dust | 6326 | 4642 | 2362 |
-| Chop | 1464 | 6134 | 1435 |
-| Trap | 6363 | 6465 | 6163 |
-| Drill | 6636 | 6364 | 6336 |
-| Grime | 2462 | 2432 | 6232 |
-| Dub | 1515 | 4545 | 5154 |
-| Roots | 1414 | 4145 | 1545 |
-| Afro | 4165 | 4651 | 1456 |
-| Amapno | 1642 | 4162 | 6142 |
-| Garage | 2654 | 4316 | 6235 |
-| House | 4645 | 1465 | 4565 |
-| Disco | 2514 | 4512 | 1452 |
-| Techno | 6161 | 4141 | 6464 |
+| Tune | A | B |
+| --- | --- | --- |
+| BoomBap | 62626463 | 36262463 |
+| LoFi | 42623624 | 24251365 |
+| Dilla | 26364643 | 36326145 |
+| Dust | 63264642 | 23625436 |
+| Chop | 14646134 | 14356251 |
+| Trap | 63636465 | 61634243 |
+| Drill | 66366364 | 63365643 |
+| Grime | 24622432 | 62324156 |
+| Dub | 15154545 | 51541451 |
+| Roots | 14144145 | 15451645 |
+| Afro | 41654651 | 14562515 |
+| Amapno | 16424162 | 61423451 |
+| Garage | 26544316 | 62351465 |
+| House | 46451465 | 45651365 |
+| Disco | 25144512 | 14523625 |
+| Techno | 61614141 | 64645153 |
 
 ### Soul
 
-| Progression | A | B | C |
-| --- | --- | --- | --- |
-| Neo | 4362 | 3621 | 2513 |
-| Slow | 1362 | 4321 | 6215 |
-| RNB | 4615 | 3216 | 2356 |
-| Gospel | 1415 | 3614 | 4564 |
-| Church | 1462 | 2151 | 4151 |
-| Motown | 1624 | 5415 | 2145 |
-| Funk | 2525 | 2424 | 5451 |
-| Pocket | 2625 | 5262 | 2142 |
-| Piano | 1356 | 2465 | 1434 |
-| Jazz | 3652 | 2511 | 6252 |
-| Waltz | 1215 | 1541 | 2415 |
-| Bossa | 1426 | 2515 | 3615 |
-| Samba | 1615 | 2521 | 1461 |
-| Quiet | 4326 | 3262 | 6143 |
-| Velvet | 6132 | 4625 | 2453 |
-| Late | 3265 | 2461 | 3536 |
+| Tune | A | B |
+| --- | --- | --- |
+| Neo | 13624325 | 16436251 |
+| Slow | 13624321 | 62153645 |
+| RNB | 46153216 | 23561425 |
+| Gospel | 14153614 | 45642511 |
+| Church | 14622151 | 41514625 |
+| Motown | 16245415 | 21456251 |
+| Funk | 25252424 | 54516255 |
+| Pocket | 26255262 | 21423651 |
+| Piano | 13562465 | 14346251 |
+| Jazz | 36522511 | 62525145 |
+| Waltz | 12151541 | 24153625 |
+| Bossa | 14262515 | 36154251 |
+| Samba | 16152521 | 14613251 |
+| Quiet | 43263262 | 61432515 |
+| Velvet | 61324625 | 24536236 |
+| Late | 32652461 | 35364251 |
 
 ### Film
 
-| Progression | A | B | C |
-| --- | --- | --- | --- |
-| Score | 1643 | 6413 | 4351 |
-| Pines | 1463 | 4136 | 6314 |
-| Dawn | 1514 | 1561 | 4146 |
-| Dunes | 6564 | 3436 | 6563 |
-| Noir | 6324 | 2365 | 6432 |
-| Ghost | 6264 | 3634 | 4364 |
-| Stars | 1546 | 3146 | 5164 |
-| Glass | 1214 | 2421 | 4121 |
-| Drift | 1412 | 2124 | 6164 |
-| Cloud | 4142 | 2146 | 4312 |
-| Shore | 1516 | 5141 | 4161 |
-| Folk | 1542 | 4154 | 1512 |
-| Indie | 4153 | 1641 | 5134 |
-| Dream | 4315 | 4163 | 3612 |
-| City | 1562 | 4324 | 4531 |
-| End | 1654 | 4215 | 4511 |
+| Tune | A | B |
+| --- | --- | --- |
+| Score | 16436413 | 43516245 |
+| Pines | 14634136 | 63142651 |
+| Dawn | 15141561 | 41462541 |
+| Dunes | 65643436 | 65634263 |
+| Noir | 63242365 | 64325436 |
+| Ghost | 62643634 | 43642513 |
+| Stars | 15463146 | 51642351 |
+| Glass | 12142421 | 41214525 |
+| Drift | 14122124 | 61643215 |
+| Cloud | 41422146 | 43125641 |
+| Shore | 15165141 | 41615245 |
+| Folk | 15424154 | 15124561 |
+| Indie | 41531641 | 51342651 |
+| Dream | 43154163 | 36125141 |
+| City | 15624324 | 45316245 |
+| End | 16544215 | 45114251 |
 
 ## Display builds
 

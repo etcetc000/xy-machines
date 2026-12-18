@@ -1,88 +1,82 @@
 <g id="omniharp_panel">
 <rect x="0" y="38" width="480" height="182" fill="#000000"/>
 <text id="omniharp_text" transform="matrix(1 0 0 1 240 82)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="24">Pick root</text>
-<text  transform="matrix(1 0 0 1 42 114)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="15">A</text>
-<path d="M13 121 h65" fill="none" stroke="#777777" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 117 114)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="15">B</text>
-<path d="M88 121 h65" fill="none" stroke="#777777" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 192 114)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="15">C</text>
-<path d="M163 121 h65" fill="none" stroke="#777777" stroke-width="1"/>
-<rect x="14" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_0" transform="matrix(1 0 0 1 21 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 17 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">F</text>
-<rect x="30" y="133" width="14" height="22" fill="#333333"/>
-<circle id="omniharp_dot_1" transform="matrix(1 0 0 1 37 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 33 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
-<rect x="46" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_2" transform="matrix(1 0 0 1 53 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 49 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">G</text>
-<rect x="62" y="133" width="14" height="22" fill="#333333"/>
-<circle id="omniharp_dot_3" transform="matrix(1 0 0 1 69 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 65 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
-<rect x="89" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_4" transform="matrix(1 0 0 1 96 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 92 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">A</text>
+<text  transform="matrix(1 0 0 1 76 114)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="15">A</text>
+<path d="M16 121 h137" fill="none" stroke="#777777" stroke-width="1"/>
+<rect x="15" y="160" width="14" height="22" fill="#777777"/>
+<circle id="omniharp_dot_0" transform="matrix(1 0 0 1 22 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text  transform="matrix(1 0 0 1 18 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">F</text>
+<rect x="33" y="133" width="14" height="22" fill="#333333"/>
+<circle id="omniharp_dot_1" transform="matrix(1 0 0 1 40 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text  transform="matrix(1 0 0 1 36 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
+<rect x="51" y="160" width="14" height="22" fill="#777777"/>
+<circle id="omniharp_dot_2" transform="matrix(1 0 0 1 58 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text  transform="matrix(1 0 0 1 54 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">G</text>
+<rect x="69" y="133" width="14" height="22" fill="#333333"/>
+<circle id="omniharp_dot_3" transform="matrix(1 0 0 1 76 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text  transform="matrix(1 0 0 1 72 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
+<rect x="87" y="160" width="14" height="22" fill="#777777"/>
+<circle id="omniharp_dot_4" transform="matrix(1 0 0 1 94 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text  transform="matrix(1 0 0 1 90 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">A</text>
 <rect x="105" y="133" width="14" height="22" fill="#333333"/>
 <circle id="omniharp_dot_5" transform="matrix(1 0 0 1 112 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
 <text  transform="matrix(1 0 0 1 108 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
-<rect x="121" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_6" transform="matrix(1 0 0 1 128 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 124 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">B</text>
-<rect x="137" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_7" transform="matrix(1 0 0 1 144 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 140 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">C</text>
-<rect x="164" y="133" width="14" height="22" fill="#333333"/>
-<circle id="omniharp_dot_8" transform="matrix(1 0 0 1 171 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 167 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
-<rect x="180" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_9" transform="matrix(1 0 0 1 187 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 183 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">D</text>
-<rect x="196" y="133" width="14" height="22" fill="#333333"/>
-<circle id="omniharp_dot_10" transform="matrix(1 0 0 1 203 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 199 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
-<rect x="212" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_11" transform="matrix(1 0 0 1 219 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 215 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">E</text>
-<text  transform="matrix(1 0 0 1 275 114)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="15">A</text>
-<path d="M246 121 h65" fill="none" stroke="#777777" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 350 114)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="15">B</text>
-<path d="M321 121 h65" fill="none" stroke="#777777" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 425 114)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="15">C</text>
-<path d="M396 121 h65" fill="none" stroke="#777777" stroke-width="1"/>
-<rect x="247" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_12" transform="matrix(1 0 0 1 254 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 250 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">F</text>
-<rect x="263" y="133" width="14" height="22" fill="#333333"/>
-<circle id="omniharp_dot_13" transform="matrix(1 0 0 1 270 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 266 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
-<rect x="279" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_14" transform="matrix(1 0 0 1 286 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 282 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">G</text>
-<rect x="295" y="133" width="14" height="22" fill="#333333"/>
-<circle id="omniharp_dot_15" transform="matrix(1 0 0 1 302 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 298 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
-<rect x="322" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_16" transform="matrix(1 0 0 1 329 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 325 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">A</text>
-<rect x="338" y="133" width="14" height="22" fill="#333333"/>
-<circle id="omniharp_dot_17" transform="matrix(1 0 0 1 345 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 341 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
-<rect x="354" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_18" transform="matrix(1 0 0 1 361 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 357 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">B</text>
-<rect x="370" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_19" transform="matrix(1 0 0 1 377 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 373 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">C</text>
+<rect x="123" y="160" width="14" height="22" fill="#777777"/>
+<circle id="omniharp_dot_6" transform="matrix(1 0 0 1 130 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text  transform="matrix(1 0 0 1 126 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">B</text>
+<rect x="141" y="160" width="14" height="22" fill="#777777"/>
+<circle id="omniharp_dot_7" transform="matrix(1 0 0 1 148 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text  transform="matrix(1 0 0 1 144 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">C</text>
+<text  transform="matrix(1 0 0 1 231 114)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="15">B</text>
+<path d="M171 121 h137" fill="none" stroke="#777777" stroke-width="1"/>
+<rect x="170" y="133" width="14" height="22" fill="#333333"/>
+<circle id="omniharp_dot_8" transform="matrix(1 0 0 1 177 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text  transform="matrix(1 0 0 1 173 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
+<rect x="188" y="160" width="14" height="22" fill="#777777"/>
+<circle id="omniharp_dot_9" transform="matrix(1 0 0 1 195 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text  transform="matrix(1 0 0 1 191 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">D</text>
+<rect x="206" y="133" width="14" height="22" fill="#333333"/>
+<circle id="omniharp_dot_10" transform="matrix(1 0 0 1 213 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text  transform="matrix(1 0 0 1 209 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
+<rect x="224" y="160" width="14" height="22" fill="#777777"/>
+<circle id="omniharp_dot_11" transform="matrix(1 0 0 1 231 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text  transform="matrix(1 0 0 1 227 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">E</text>
+<rect x="242" y="160" width="14" height="22" fill="#777777"/>
+<circle id="omniharp_dot_12" transform="matrix(1 0 0 1 249 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text  transform="matrix(1 0 0 1 245 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">F</text>
+<rect x="260" y="133" width="14" height="22" fill="#333333"/>
+<circle id="omniharp_dot_13" transform="matrix(1 0 0 1 267 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text  transform="matrix(1 0 0 1 263 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
+<rect x="278" y="160" width="14" height="22" fill="#777777"/>
+<circle id="omniharp_dot_14" transform="matrix(1 0 0 1 285 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text  transform="matrix(1 0 0 1 281 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">G</text>
+<rect x="296" y="133" width="14" height="22" fill="#333333"/>
+<circle id="omniharp_dot_15" transform="matrix(1 0 0 1 303 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text  transform="matrix(1 0 0 1 299 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
+<text  transform="matrix(1 0 0 1 386 114)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="15">+</text>
+<path d="M326 121 h137" fill="none" stroke="#777777" stroke-width="1"/>
+<rect x="325" y="160" width="14" height="22" fill="#777777"/>
+<circle id="omniharp_dot_16" transform="matrix(1 0 0 1 332 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text  transform="matrix(1 0 0 1 328 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">A</text>
+<rect x="343" y="133" width="14" height="22" fill="#333333"/>
+<circle id="omniharp_dot_17" transform="matrix(1 0 0 1 350 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text  transform="matrix(1 0 0 1 346 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
+<rect x="361" y="160" width="14" height="22" fill="#777777"/>
+<circle id="omniharp_dot_18" transform="matrix(1 0 0 1 368 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text  transform="matrix(1 0 0 1 364 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">B</text>
+<rect x="379" y="160" width="14" height="22" fill="#777777"/>
+<circle id="omniharp_dot_19" transform="matrix(1 0 0 1 386 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text  transform="matrix(1 0 0 1 382 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">C</text>
 <rect x="397" y="133" width="14" height="22" fill="#333333"/>
 <circle id="omniharp_dot_20" transform="matrix(1 0 0 1 404 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
 <text  transform="matrix(1 0 0 1 400 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
-<rect x="413" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_21" transform="matrix(1 0 0 1 420 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 416 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">D</text>
-<rect x="429" y="133" width="14" height="22" fill="#333333"/>
-<circle id="omniharp_dot_22" transform="matrix(1 0 0 1 436 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 432 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
-<rect x="445" y="160" width="14" height="22" fill="#777777"/>
-<circle id="omniharp_dot_23" transform="matrix(1 0 0 1 452 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
-<text  transform="matrix(1 0 0 1 448 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">E</text>
+<rect x="415" y="160" width="14" height="22" fill="#777777"/>
+<circle id="omniharp_dot_21" transform="matrix(1 0 0 1 422 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text  transform="matrix(1 0 0 1 418 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">D</text>
+<rect x="433" y="133" width="14" height="22" fill="#333333"/>
+<circle id="omniharp_dot_22" transform="matrix(1 0 0 1 440 144)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text  transform="matrix(1 0 0 1 436 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">#</text>
+<rect x="451" y="160" width="14" height="22" fill="#777777"/>
+<circle id="omniharp_dot_23" transform="matrix(1 0 0 1 458 171)" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>
+<text  transform="matrix(1 0 0 1 454 204)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="13">E</text>
 </g>

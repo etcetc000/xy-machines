@@ -4,7 +4,7 @@ namespace omniharp {
 using namespace opxy;
 using namespace opxy::player;
 
-enum Quality { Auto, Maj, Min, Seven, Maj7, Min7, Aug, Dim, Sus4, Add9, DominantFirst, Min9, Six, Min6, Sus2, Min11 };
+enum Quality { Auto, Maj, Min, Seven, Maj7, Min7, Aug, Dim, Sus4, Add9, DominantFirst, Min9, Six, Min6, Sus2, Min11, Major9, Minor9, Nine, SixNine };
 struct Shape { const char* name; u8 size, interval[4]; };
 // Add9 is voiced with the ninth folded into the octave for ordered strings.
 const Shape shapes[] = {
@@ -13,7 +13,10 @@ const Shape shapes[] = {
     {"Aug",3,{0,4,8}}, {"Dim",3,{0,3,6}}, {"Sus4",3,{0,5,7}}, {"Add9",4,{0,2,4,7}},
     {"V/3",3,{0,3,8}}, {"madd9",4,{0,2,3,7}},
     {"6",4,{0,4,7,9}}, {"m6",4,{0,3,7,9}}, {"sus2",3,{0,2,7}},
-    {"madd11",4,{0,3,5,7}}
+    {"madd11",4,{0,3,5,7}},
+    // Fold ninths into the hand and omit the fifth to keep four voices.
+    {"Maj9",4,{0,2,4,11}}, {"m9",4,{0,2,3,10}}, {"9",4,{0,2,4,10}},
+    {"6/9",4,{0,2,4,9}}
 };
 const char* const names[] = {"C","Db","D","Eb","E","F","Gb","G","Ab","A","Bb","B"};
 const char* const styles[] = {"Plain","Rich","Air"};
@@ -73,75 +76,75 @@ struct State {
 
 struct Chord { i32 base; u32 quality; };
 
-// Two keyboard layouts followed by banks of three four-chord phrases.
+// Two keyboard layouts followed by two eight-step phrases and a coloured return.
 // 1 is the major tonic, 6 its relative minor. No clock or hidden cursor.
 struct Map { const char* name; const char* degrees; };
 const Map maps[] = {
     {"Song",""}, {"Harp",""},
-    {"Lift","1564" "6415" "4251"},
-    {"Dusk","6451" "6345" "2456"},
-    {"Soul","2516" "3625" "4516"},
-    {"Home","1451" "1645" "2451"},
-    {"Rain","6435" "4265" "3256"},
-    {"Glow","4365" "1436" "2351"},
-    {"Orbit","1625" "1364" "3251"},
-    {"Deep","6256" "4635" "2436"},
-    {"Bloom","4156" "5146" "4325"},
-    {"Night","6543" "6423" "4536"},
-    {"Float","1345" "3241" "6251"},
-    {"Drive","5145" "6154" "2565"},
-    {"Ease","1425" "1432" "6254"},
-    {"Amber","3641" "4263" "2536"},
-    {"Wave","4561" "5416" "3254"},
-    {"Haze","2463" "4152" "5362"},
-    {"BoomBap","6262" "6463" "3626"},
-    {"LoFi","4262" "3624" "2425"},
-    {"Dilla","2636" "4643" "3632"},
-    {"Dust","6326" "4642" "2362"},
-    {"Chop","1464" "6134" "1435"},
-    {"Trap","6363" "6465" "6163"},
-    {"Drill","6636" "6364" "6336"},
-    {"Grime","2462" "2432" "6232"},
-    {"Dub","1515" "4545" "5154"},
-    {"Roots","1414" "4145" "1545"},
-    {"Afro","4165" "4651" "1456"},
-    {"Amapno","1642" "4162" "6142"},
-    {"Garage","2654" "4316" "6235"},
-    {"House","4645" "1465" "4565"},
-    {"Disco","2514" "4512" "1452"},
-    {"Techno","6161" "4141" "6464"},
-    {"Neo","4362" "3621" "2513"},
-    {"Slow","1362" "4321" "6215"},
-    {"RNB","4615" "3216" "2356"},
-    {"Gospel","1415" "3614" "4564"},
-    {"Church","1462" "2151" "4151"},
-    {"Motown","1624" "5415" "2145"},
-    {"Funk","2525" "2424" "5451"},
-    {"Pocket","2625" "5262" "2142"},
-    {"Piano","1356" "2465" "1434"},
-    {"Jazz","3652" "2511" "6252"},
-    {"Waltz","1215" "1541" "2415"},
-    {"Bossa","1426" "2515" "3615"},
-    {"Samba","1615" "2521" "1461"},
-    {"Quiet","4326" "3262" "6143"},
-    {"Velvet","6132" "4625" "2453"},
-    {"Late","3265" "2461" "3536"},
-    {"Score","1643" "6413" "4351"},
-    {"Pines","1463" "4136" "6314"},
-    {"Dawn","1514" "1561" "4146"},
-    {"Dunes","6564" "3436" "6563"},
-    {"Noir","6324" "2365" "6432"},
-    {"Ghost","6264" "3634" "4364"},
-    {"Stars","1546" "3146" "5164"},
-    {"Glass","1214" "2421" "4121"},
-    {"Drift","1412" "2124" "6164"},
-    {"Cloud","4142" "2146" "4312"},
-    {"Shore","1516" "5141" "4161"},
-    {"Folk","1542" "4154" "1512"},
-    {"Indie","4153" "1641" "5134"},
-    {"Dream","4315" "4163" "3612"},
-    {"City","1562" "4324" "4531"},
-    {"End","1654" "4215" "4511"},
+    {"Lift","15641255" "64154251"},
+    {"Dusk","64516345" "64154236"},
+    {"Soul","25163625" "14564251"},
+    {"Home","14511645" "34162451"},
+    {"Rain","64354265" "63414236"},
+    {"Glow","43651436" "42153645"},
+    {"Orbit","16251364" "32564251"},
+    {"Deep","62564635" "64152436"},
+    {"Bloom","41565146" "43251641"},
+    {"Night","65436423" "45365423"},
+    {"Float","13453245" "62514251"},
+    {"Drive","51456154" "25651434"},
+    {"Ease","14251432" "62543251"},
+    {"Amber","36414263" "25365425"},
+    {"Wave","45615416" "32541251"},
+    {"Haze","24634152" "53624515"},
+    {"BoomBap","62626463" "36262463"},
+    {"LoFi","42623624" "24251365"},
+    {"Dilla","26364643" "36326145"},
+    {"Dust","63264642" "23625436"},
+    {"Chop","14646134" "14356251"},
+    {"Trap","63636465" "61634243"},
+    {"Drill","66366364" "63365643"},
+    {"Grime","24622432" "62324156"},
+    {"Dub","15154545" "51541451"},
+    {"Roots","14144145" "15451645"},
+    {"Afro","41654651" "14562515"},
+    {"Amapno","16424162" "61423451"},
+    {"Garage","26544316" "62351465"},
+    {"House","46451465" "45651365"},
+    {"Disco","25144512" "14523625"},
+    {"Techno","61614141" "64645153"},
+    {"Neo","13624325" "16436251"},
+    {"Slow","13624321" "62153645"},
+    {"RNB","46153216" "23561425"},
+    {"Gospel","14153614" "45642511"},
+    {"Church","14622151" "41514625"},
+    {"Motown","16245415" "21456251"},
+    {"Funk","25252424" "54516255"},
+    {"Pocket","26255262" "21423651"},
+    {"Piano","13562465" "14346251"},
+    {"Jazz","36522511" "62525145"},
+    {"Waltz","12151541" "24153625"},
+    {"Bossa","14262515" "36154251"},
+    {"Samba","16152521" "14613251"},
+    {"Quiet","43263262" "61432515"},
+    {"Velvet","61324625" "24536236"},
+    {"Late","32652461" "35364251"},
+    {"Score","16436413" "43516245"},
+    {"Pines","14634136" "63142651"},
+    {"Dawn","15141561" "41462541"},
+    {"Dunes","65643436" "65634263"},
+    {"Noir","63242365" "64325436"},
+    {"Ghost","62643634" "43642513"},
+    {"Stars","15463146" "51642351"},
+    {"Glass","12142421" "41214525"},
+    {"Drift","14122124" "61643215"},
+    {"Cloud","41422146" "43125641"},
+    {"Shore","15165141" "41615245"},
+    {"Folk","15424154" "15124561"},
+    {"Indie","41531641" "51342651"},
+    {"Dream","43154163" "36125141"},
+    {"City","15624324" "45316245"},
+    {"End","16544215" "45114251"},
 };
 const u32 mapCount = 18;
 const char* const books[] = {"Beats","Soul","Core","Film"};
@@ -153,31 +156,64 @@ u32 mapping(const Controls& c) {
 bool harp(const Controls& c) { return mapping(c) == 1; }
 u32 manual(const Controls& c) { return harp(c) ? choice(c.shift_value[4],10) : 0; }
 
+// The physical keyboard starts on F. Every named tune is A, B, then A+.
+// Roles on the white keys are I, IV, iii, V, I6, vi and ii.
+const char songDegrees[] = "114432516652";
+u32 pad_index(const Controls& c, u32 note) {
+    return (note+144-c.lowest_key)%24;
+}
+u32 degree_at(u32 map,u32 pad) {
+    return (map ? maps[map].degrees[pad>=16 ? pad-16 : pad] : songDegrees[pad%12])-'1';
+}
+u32 colour_at(const Controls& c, u32 map, u32 pad) {
+    const u32 style=choice(c.value[1],3);
+    if (!map) {
+        const u32 k=pad%12;
+        const bool black=k==1 || k==3 || k==5 || k==8 || k==10;
+        return (style+(black?1:0)+(pad>=12?1:0))%3;
+    }
+    const u32 genre=choice(c.value[4],4);
+    const u32 step=pad%8;
+    // Keep repeated roots moving, and let the last phrase breathe.
+    const bool answer=step && degree_at(map,pad)==degree_at(map,pad-1);
+    const u32 accent=genre==1 ? (step%2==0) : genre==3 ? (step%4==0 ? 2 : 0)
+                    : genre==0 ? (step%4==2) : 0;
+    return (style+accent+(answer?1:0)+(pad>=16?1:0))%3;
+}
+
 Chord chord(const Controls& c, u32 note) {
     if (manual(c)) return {i32(note),manual(c)};
-    // Keep the same fingering in every key. C always finds home.
-    // Black keys colour the preceding white key. B gives V over its third.
+    const u32 map=mapping(c);
+    const u32 pad=pad_index(c,note);
+    const u32 tonic=choice(c.value[0],12);
+    if (map!=1) {
+        const u32 deg=degree_at(map,pad);
+        const u8 intervals[]={0,2,4,5,7,9};
+        const u8 qualities[3][6]={
+            {Maj,Min,Min,Maj,Maj,Min},
+            {Maj7,Min7,Min7,Maj7,Seven,Min7},
+            {Add9,Min9,Min11,Add9,Sus4,Min11}
+        };
+        const u32 colour=colour_at(c,map,pad);
+        u32 quality=qualities[colour][deg];
+        if (!map && pad%12==7) {
+            const u8 resolve[]={Six,SixNine,Sus2};
+            quality=resolve[colour];
+        } else if (map && choice(c.value[4],4)==1 && colour==1) {
+            const u8 soul[]={Major9,Minor9,Min7,Major9,Nine,Minor9};
+            quality=soul[deg];
+        }
+        const u32 pc=tonic+intervals[deg];
+        return {i32(c.lowest_key)+i32((pc+12-c.lowest_key%12)%12),quality};
+    }
+    // Harp retains its original split and chromatic root fingering.
     const u8 table[3][12] = {
         {Maj,Maj7,Min,Min7,Min,Maj,Maj7,Maj,Seven,Min,Min7,DominantFirst},
         {Maj7,Six,Min7,Min6,Min7,Maj7,Six,Seven,Sus4,Min7,Min9,Seven},
         {Add9,Sus2,Min9,Sus4,Min11,Add9,Sus2,Sus4,Sus2,Min11,Sus4,Sus2}
     };
-    const u32 pad = (note+144-c.lowest_key)%12;
-    const u8 scale[] = {0,2,4,5,7,9,11};
-    const u32 map = mapping(c);
-    const u32 key = map < 2 ? (pad+5)%12 : scale[maps[map].degrees[pad]-'1'];
-    const bool upper = !harp(c) && note >= c.lowest_key+12;
-    // Repeated degrees in vamps get a response on alternating steps.
-    // Soul favours sevenths, Film adds suspended & added tones.
-    const u32 book = choice(c.value[4],4);
-    u32 colour = upper ? 1 : 0;
-    if (map>=2) {
-        if (book==1 && (pad%4==0 || pad%4==2)) colour+=1;
-        if (book==3 && (pad%4==0 || pad%4==3)) colour+=2;
-        if (book==0 && pad%4>=2 && maps[map].degrees[pad]==maps[map].degrees[pad-2])
-            colour+=1;
-    }
-    const u32 style = (choice(c.value[1],3)+colour)%3;
+    const u32 key=(pad+5)%12;
+    const u32 style=choice(c.value[1],3);
     const u8 degree[] = {0,0,2,2,4,5,5,7,7,9,9,11};
     const u32 pc = (key == 11 && style ? 7 : degree[key]) + choice(c.value[0],12);
     const i32 base = i32(c.lowest_key) + i32((pc+12-c.lowest_key%12)%12);
@@ -354,17 +390,20 @@ void display(const State& s, const Controls& c, Display& d) {
         char* at = d.text;
         if (!root) at[0]=0;
         while (*at) ++at;
-        *at++ = ' ';
-        label(at,maps[map].name);
-        while (*at) ++at;
-        const u32 pad = root ? (root-1+144-c.lowest_key)%12 : 0;
-        *at++ = ' ';
-        *at++ = char('A'+pad/4);
-        for (u32 i=pad/4*4; i<pad/4*4+4; ++i) {
+        // Leave 14 bytes for the eight steps, cursor and terminator.
+        if (at-d.text<=9) {
             *at++ = ' ';
-            if (root && i==pad) *at++ = '[';
-            *at++ = maps[map].degrees[i];
-            if (root && i==pad) *at++ = ']';
+            label(at,maps[map].name);
+            while (*at) ++at;
+        }
+        const u32 pad = root ? pad_index(c,root-1) : 0;
+        *at++ = ' ';
+        *at++ = pad<8 ? 'A' : pad<16 ? 'B' : '+';
+        *at++ = ' ';
+        for (u32 i=0; i<8; ++i) {
+            if (root && i==pad%8) *at++ = '[';
+            *at++ = char('1'+degree_at(map,pad/8*8+i));
+            if (root && i==pad%8) *at++ = ']';
         }
         *at=0;
     }

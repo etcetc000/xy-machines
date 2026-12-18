@@ -1,4 +1,4 @@
-"""Generate two octaves with markers in four-key phrase groups."""
+"""Generate three groups of eight keys for the compact display."""
 from pathlib import Path
 
 parts = ['<g id="omniharp_panel">', '<rect x="0" y="38" width="480" height="182" fill="#000000"/>']
@@ -9,19 +9,18 @@ def caption(x, y, label, size, ident=''):
 
 
 caption(240, 82, 'Pick root', 24, 'id="omniharp_text"')
-for octave in range(2):
-    origin = 13 + 233*octave
-    for group in range(3):
-        x = origin + group*75
-        caption(x+29, 114, 'ABC'[group], 15)
-        parts.append(f'<path d="M{x} 121 h65" fill="none" stroke="#777777" stroke-width="1"/>')
-    for key, name in enumerate('F#G#A#BC#D#E'):
-        x = origin + 8 + (key//4)*75 + 16*(key%4)
-        y = 144 if name == '#' else 171
-        fill = '#333333' if name == '#' else '#777777'
+for group, label in enumerate(['A','B','+']):
+    origin=16+155*group
+    caption(origin+60,114,label,15)
+    parts.append(f'<path d="M{origin} 121 h137" fill="none" stroke="#777777" stroke-width="1"/>')
+    for key in range(8):
+        i=group*8+key
+        name='F#G#A#BC#D#E'[i%12]
+        x=origin+6+18*key
+        y=144 if name=='#' else 171
+        fill='#333333' if name=='#' else '#777777'
         parts.append(f'<rect x="{x-7}" y="{y-11}" width="14" height="22" fill="{fill}"/>')
-        i = octave*12+key
         parts.append(f'<circle id="omniharp_dot_{i}" transform="matrix(1 0 0 1 {x} {y})" cx="0" cy="0" r="6" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="1"/>')
-        caption(x-4, 204, name, 13)
+        caption(x-4,204,name,13)
 parts.append('</g>')
 Path(__file__).with_name('panel.svg.fragment').write_text('\n'.join(parts)+'\n')

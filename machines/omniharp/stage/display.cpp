@@ -31,7 +31,7 @@ void display(DisplayState& d, const State& s, const Controls& c,
     using namespace opxy::draw;
     opxy::player::Display info{};
     display(s,c,info);
-    const char* const normal[] = {"key","mood","shape","space","genre","progression","brush","strum"};
+    const char* const normal[] = {"key","colour","invert","spread","genre","progression","strum","gap"};
     const char* const extra[] = {"body","oct","touch",harp(c)?"hold":"top",
                                  harp(c)?"shape":"","","",""};
     if (c.shift) for (u32 i=5;i<8;++i) info.values[i][0]=0;
@@ -51,8 +51,8 @@ void display(DisplayState& d, const State& s, const Controls& c,
     }
     const u32 root = selected(s,c);
     const u32 map = mapping(c);
-    const u32 pad = root ? (root-1+144-c.lowest_key)%12 : 0;
-    const u32 group = pad/4*4;
+    const u32 pad = root ? pad_index(c,root-1) : 0;
+    const u32 group = pad/8*8;
     char title[16] = {};
     if (root) {
         Controls plain = c;
@@ -62,22 +62,49 @@ void display(DisplayState& d, const State& s, const Controls& c,
     } else label(title,names[choice(c.value[0],12)]);
     text(f,16,14*unit,97*unit,unit,title);
     fit(f.texts[16],26,120);
-    char phrase[12]={};
+    char phrase[20]={};
     label(phrase,maps[map].name);
     if (map>=2) {
         u32 i=0;
         while(phrase[i]) ++i;
         phrase[i++]=' ';
-        phrase[i]=char('A'+pad/4);
+        phrase[i++]=pad<8?'A':pad<16?'B':'+';
+        phrase[i++]=' ';
+        phrase[i++]=char('1'+pad%8);
+        phrase[i++]='/';
+        phrase[i]='8';
+    } else if (!map) {
+        label(phrase,pad>=12?"Song +":"Song");
     }
-    text(f,17,15*unit,132*unit,unit,phrase);
-    fit(f.texts[17],15,118);
-    for (u32 i=0;i<4;++i) {
-        char number[2]={map>=2 ? maps[map].degrees[group+i] : ' ',0};
-        const char* tone = i<s.voices ? names[(s.previous[i]+144)%12] : "";
-        text(f,18+i,(14+30*i)*unit,169*unit,unit,map>=2 ? number : tone);
+    text(f,17,14*unit,124*unit,unit,phrase);
+    fit(f.texts[17],15,120);
+    // Two rows in playing order. Show major/minor shorthand with the exact
+    // voicing in the large title. Song shows the seven white keys.
+    const u8 white[]={0,2,4,6,7,9,11};
+    for (u32 i=0;i<8;++i) {
+        char shortName[5]={};
+        if (map==1) {
+            if (i<s.voices) label(shortName,names[(s.previous[i]+144)%12]);
+        } else if (map || i<7) {
+            const u32 offset=map ? group+i : pad/12*12+white[i];
+            const Chord ch=chord(c,c.lowest_key+offset);
+            const char* name=names[ch.base%12];
+            label(shortName,name);
+            if (shapes[ch.quality].interval[1]==3 || ch.quality==Minor9 || ch.quality==Min9)
+                shortName[name[1]?2:1]='m';
+        }
+        text(f,18+i,(13+32*(i%4))*unit,(152+33*(i/4))*unit,unit,shortName);
+        fit(f.texts[18+i],15,28);
     }
-    place(f,16,(map>=2 ? 19+30*i32(pad%4) : -40)*unit,184*unit,unit,0,keep);
+    const u8 index[]={0,0,1,1,2,6,3,4,5,5,3,6};
+    const u32 cursor=map ? pad%8 : index[pad%12];
+    place(f,16,(root && map!=1 ? 21+32*i32(cursor%4) : -40)*unit,
+          (161+33*i32(cursor/4))*unit,700,0,keep);
+
+    const u32 key=pad%12;
+    const bool black=key==1 || key==3 || key==5 || key==8 || key==10;
+    place(f,17,(root ? 158+12*i32(pad)+8*i32(pad/8) : -40)*unit,
+          (black?212:215)*unit,900,0,keep);
 
     // Time since the last note plan. Amplitude decays to exactly zero.
     // The string order is the emitted order, including downward sweeps.

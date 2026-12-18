@@ -41,11 +41,11 @@ int main() {
     // Song starts on either half and transposes the same physical shapes.
     Rig song;
     song.set(5,0);
-    song.play(72,{60,64,67,71});
+    song.play(72,{60,62,64,69});
     require(song.page().lit == (1u<<19));
     require(!song.off(72));
     song.set(2,1); song.set(6,2);
-    song.play(60,{67,64,60}); require(song.p.tones[2].delay == 12);
+    song.play(60,{69,67,64,60}); require(song.p.tones[2].delay == 12);
     require(!song.off(60));
     for (unsigned tonic=0; tonic<12; ++tonic)
     for (unsigned style=0; style<3; ++style)
@@ -64,10 +64,48 @@ int main() {
         }
     }
 
+    Rig home;
+    home.set(5,0); home.set(2,1);
+    home.play(53,{60,64,67}); home.off(53);
+    home.play(55,{53,57,60}); home.off(55);
+    home.play(57,{64,67,71}); home.off(57);
+    home.play(59,{55,59,62}); home.off(59);
+    home.play(62,{57,60,64}); home.off(62);
+    home.play(64,{62,65,69}); home.off(64);
+    home.play(65,{60,64,67,71}); home.off(65);
+    // A, B and the return all have fixed addresses. The previous note must
+    // never influence Root, including while crossing section boundaries.
+    for (unsigned genre=0; genre<4; ++genre)
+    for (unsigned bank=2; bank<18; ++bank) {
+        Rig a;
+        a.set(4,genre); a.set(5,bank); a.set(2,1);
+        const char* seq=omniharp::maps[omniharp::mapping(a.c)].degrees;
+        require(std::strlen(seq)==16 && std::strncmp(seq,seq+8,8));
+        for (unsigned i=0; i<24; ++i) {
+            require(omniharp::press(a.state,a.c,53+i,100,a.p));
+            const Plan before=a.p;
+            require(!a.off(53+i));
+            for (unsigned j=0; j<24; ++j) {
+                require(omniharp::press(a.state,a.c,53+j,100,a.p));
+                require(!a.off(53+j));
+                require(omniharp::press(a.state,a.c,53+i,100,a.p));
+                require(before.count==a.p.count);
+                for (unsigned k=0;k<before.count;++k)
+                    require(before.tones[k].pitch==a.p.tones[k].pitch);
+                require(!a.off(53+i));
+            }
+        }
+        for (unsigned i=0; i<8; ++i) {
+            const auto first=omniharp::chord(a.c,53+i);
+            const auto last=omniharp::chord(a.c,69+i);
+            require(first.base==last.base && first.quality!=last.quality);
+        }
+    }
+
     Rig lift;
     lift.set(5,2); lift.set(2,1);
     lift.play(53,{60,64,67});
-    require(!std::strcmp(lift.page().text,"CMaj Lift A [1] 5 6 4"));
+    require(!std::strcmp(lift.page().text,"CMaj Lift A [1]5641255"));
     require(!lift.off(53));
     lift.play(54,{55,59,62}); require(!lift.off(54));
     lift.play(55,{57,60,64}); require(!lift.off(55));
@@ -90,7 +128,7 @@ int main() {
 
     Rig expressive;
     expressive.set(5,0); expressive.extra(1,3); expressive.extra(3,0);
-    expressive.play(60,{72,76,79,84});
+    expressive.play(60,{72,76,79,81,84});
     expressive.c.shift=1;
     require(!std::strcmp(expressive.page().values[3],"Double"));
     require(!expressive.off(60));
