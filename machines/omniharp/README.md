@@ -28,7 +28,7 @@ but Song and named progressions have new mappings, including recorded keys.
 | 1 | Key transposes the whole layout | Genre selects Beats, Soul, Core or Film |
 | 2 | Colour cycles Plain, Rich and Air | Prog selects Song, Harp or one of 16 tunes per genre |
 | 3 | Invert selects Flow, Root or a fixed inversion | Strum chooses Pick, Up, Down or Alt |
-| 4 | Spread selects Close, Open or Wide | Gap targets 4, 12, 25 or 42 ms |
+| 4 | Spread selects Close, Open or Wide | Gap sets 0 to 100 ms in 2 ms steps |
 
 Click an encoder to change pages. Re-strike after edits. Flow chooses
 inversions near the previous chord. Slash notes show the bottom voice
@@ -45,8 +45,9 @@ and project load. The eight main controls save. If a project used the previous M
 reselect the genre and progression and save again. Their stored positions
 have swapped. Song and Harp work the same across all genres.
 
-Gap is a time target. Each gap is rounded to the closest player tick
-(minimum one tick). At 120 BPM a tick takes about 2.08 ms. If tempo is
+Gap defaults to 12 ms. Zero strikes all notes together. Each onset is
+rounded from the start of the chord to the nearest player tick, with a
+minimum of one tick between notes for positive settings. At 120 BPM a tick takes about 2.08 ms. If tempo is
 unavailable the player assumes 120 BPM. Pick plays simultaneously.
 
 In Harp, lower keys select chords and upper keys pluck or brush strings.
@@ -65,7 +66,9 @@ revisit A with a different colour. Each key always addresses one step.
 Jump anywhere, skip, hold or repeat. There is no advancing clock.
 
 The zither page shows the current chord, phrase and step, with two rows
-of four chord roots. A small m identifies minor roots. The dot marks
+of four chord roots. The three bright blocks on the bottom strip mark
+the starts of A (first F), B (first C#) and + (second A). The next
+starting key is printed at bottom left. A small m identifies minor roots. The dot marks
 your step and the strip under the instrument shows the physical key.
 Try Rich with Soul for ninths, Air for suspended and added notes, or
 open the spread and change the strum direction to bring out a new top line.

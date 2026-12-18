@@ -16,12 +16,12 @@ struct Rig {
         c.shift_value[k] = ((2*index+1)*16384/counts[k]) << 16;
     }
     void set(unsigned k, unsigned index) {
-        const unsigned counts[] = {12,3,5,3,4,omniharp::mapCount,4,4};
+        const unsigned counts[] = {12,3,5,3,4,omniharp::mapCount,4,51};
         c.value[k] = ((2*index+1)*16384/counts[k]) << 16;
     }
     Rig() {
         c.lowest_key = 53; set(5,1);
-        set(4,2); extra(0,2); set(7,1); extra(1,2); extra(2,1); extra(3,1);
+        set(4,2); extra(0,2); set(7,6); extra(1,2); extra(2,1); extra(3,1);
     }
     void play(unsigned n, std::initializer_list<int> pitches) {
         require(omniharp::press(state,c,n,100,p));
@@ -133,23 +133,34 @@ int main() {
     require(!std::strcmp(expressive.page().values[3],"Double"));
     require(!expressive.off(60));
     for (unsigned tempo : {200u,600u,900u,1200u,1780u,2400u,3000u}) {
-        for (unsigned speed=0; speed<4; ++speed) {
+        for (unsigned speed=0; speed<51; ++speed) {
             Rig t;
             t.c.bpm_x10=tempo;
             t.set(4,0); t.set(5,2); t.set(6,1); t.set(7,speed);
             require(!std::strcmp(t.page().values[4],"Beats"));
             require(!std::strcmp(t.page().values[5],"BoomBap"));
-            const unsigned times[]={4,12,25,42};
-            unsigned ticks=(times[speed]*tempo+1250)/2500;
-            if (!ticks) ticks=1;
-            require(omniharp::press(t.state,t.c,53,100,t.p));
-            require(t.p.count>=3);
-            for (unsigned j=0;j<t.p.count;++j) {
-                require(t.p.tones[j].delay==j*ticks);
-                require(t.state.onset[j]==(j*ticks*2560+tempo/2)/tempo);
+            char label[8];
+            std::snprintf(label,sizeof label,"%ums",2*speed);
+            require(!std::strcmp(t.page().values[7],label));
+            for (unsigned brush=0;brush<4;++brush) {
+                t.set(6,brush);
+                require(omniharp::press(t.state,t.c,53,100,t.p));
+                require(t.p.count>=3);
+                for (unsigned j=0;j<t.p.count;++j) {
+                    unsigned ticks=brush ? (j*2*speed*tempo+1250)/2500 : 0;
+                    if (brush && speed && ticks<j) ticks=j;
+                    require(t.p.tones[j].delay==ticks);
+                    require(t.state.onset[j]==(ticks*2560+tempo/2)/tempo);
+                }
+                require(!t.off(53));
             }
         }
     }
+    Rig zero;
+    zero.set(6,1); zero.set(7,0); zero.extra(4,4);
+    zero.play(60,{60,64,67,71});
+    zero.play(65,{72,76,79,83});
+    for (unsigned j=0;j<zero.p.count;++j) require(!zero.p.tones[j].delay);
 
     Rig flow;
     flow.play(60,{60,64,67}); require(!flow.off(60));
@@ -212,7 +223,7 @@ int main() {
     r.extra(0,1); r.play(53,{41}); require(!r.off(53));
     r.extra(0,3); r.extra(4,4); r.play(60,{48,60,64,67,71});
     r.set(6,3); r.play(65,{72,76,79,83});
-    require(r.p.tones[3].delay == 18 && r.p.tones[3].velocity == 70);
+    require(r.p.tones[3].delay == 17 && r.p.tones[3].velocity == 70);
     require(!r.off(65)); r.play(68,{83,79,76,72}); require(!r.off(68));
     r.play(76,{107}); require(!r.off(76)); require(!r.off(60));
     r.extra(0,0); r.play(60,{}); r.c.lowest_key = 41;

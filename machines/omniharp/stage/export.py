@@ -13,7 +13,7 @@ for name in ['machine', 'definition']:
     if name == 'machine':
         d['sdk'] = '1.26'
     else:
-        d['resources']['display'] = dict(stateBytes=28,stateAlignment=4,paths=4,points=14,nodes=18,texts=26,palette=1)
+        d['resources']['display'] = dict(stateBytes=28,stateAlignment=4,paths=4,points=14,nodes=18,texts=27,palette=1)
     (out / (name+'.json')).write_text(json.dumps(d, indent=2)+'\n')
 for name in ['display.h','display.cpp']:
     shutil.copyfile(here/name,out/name)
@@ -53,14 +53,17 @@ for i in range(24):
     x=158+12*i+8*(i//8)
     black=i%12 in (1,3,5,8,10)
     y=212 if black else 215
-    path(f'M{x-4} {y} h8','none','#888888' if black else '#CCCCCC',2)
+    if i%8==0:
+        path(f'M{x-4} 209 h8 v9 h-8 Z','#FFFFFF','#FFFFFF',0.5)
+    else:
+        path(f'M{x-4} {y} h8','none','#888888' if black else '#CCCCCC',2)
 for i in range(4):
     pts = [(0,j*15-45) for j in range(7)] + [(2,j*15-45) for j in reversed(range(7))]
     path('M'+' L'.join(f'{x} {y}' for x,y in pts)+' Z','#eeeeee','#ededed',0.6,i)
     circle(0,0,4,'#eeeeee','#eeeeee',i+12)
 circle(0,0,5,'#191919','#eeeeee',16)
-circle(0,0,4,'#FFFFFF','#FFFFFF',17)
-for i,size in enumerate([26,15]+[15]*8):
+circle(0,0,4,'#111111','#FFFFFF',17)
+for i,size in enumerate([26,15]+[15]*8+[13]):
     parts.append(f'<text id="omniharp_text_{16+i}" transform="matrix(1 0 0 1 0 0)" fill="#EEEEEE" font-family="UniversNextPro-Light" font-size="{size}px">-</text>')
 parts.append('<circle id="omniharp_palette_0" cx="-25" cy="-25" r="1" fill="#CDCDCD" stroke="#CDCDCD" stroke-width="1"/>')
 parts.append('</g>')

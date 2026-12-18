@@ -25,7 +25,7 @@ const char* const widths[] = {"Close","Open","Wide"};
 const char* const relatives[] = {"C/Am","Db/Bbm","D/Bm","Eb/Cm","E/Dbm","F/Dm","Gb/Ebm","G/Em","Ab/Fm","A/Gbm","Bb/Gm","B/Abm"};
 const char* const beds[] = {"Mute","Bass","Chord","Full"};
 const char* const brushes[] = {"Pick","Up","Down","Alt"};
-const char* const speeds[] = {"4ms","12ms","25ms","42ms"};
+const u32 gap_count=51;
 
 // One player tick lasts 2500 / bpm_x10 milliseconds. Fall back to the
 // original 120 BPM spacing when stock has no valid tempo to publish.
@@ -33,12 +33,26 @@ u32 tempo_x10(const Controls& c) {
     return c.bpm_x10 >= 200 && c.bpm_x10 <= 3000 ? c.bpm_x10 : 1200;
 }
 
-u32 strum_steps(const Controls& c) {
-    const u32 ms[] = {4,12,25,42};
-    const u32 tempo = tempo_x10(c);
-    const u32 steps = (ms[choice(c.value[7],4)] * tempo + 1250) / 2500;
-    return steps ? steps : 1;
+u32 gap_ms(const Controls& c) {
+    return 2*choice(c.value[7],gap_count);
 }
+
+// Round each onset from the initial strike so the timing error does not
+// accumulate. Keep positive gaps audible even at a slow transport tempo.
+u32 strum_delay(u32 gap, u32 index) {
+    const u32 ticks=(gap*index+1250)/2500;
+    return gap && ticks<index ? index : ticks;
+}
+
+void gap_label(char* out, u32 ms) {
+    if (ms>=100) *out++='1';
+    if (ms>=10) *out++=char('0'+ms/10%10);
+    *out++=char('0'+ms%10);
+    *out++='m';
+    *out++='s';
+    *out=0;
+}
+
 const char* const octaves[] = {"-2","-1","0","+1","+2"};
 const char* const touches[] = {"Soft","Even","Hard"};
 
@@ -282,7 +296,7 @@ bool press(State& s, const Controls& c, u32 note, u32 velocity, Plan& plan) {
     const u32 key = note - c.lowest_key;
     if (note >= 128 || key >= 24) return false;
     const u32 brush = choice(c.value[6],4);
-    const u32 pace = strum_steps(c);
+    const u32 pace = gap_ms(c)*tempo_x10(c);
     if (key < 12 || !harp(c)) {
         for (u32 i=0; i<s.count; ++i) if (s.held[i] == note+1) return true;
         if (s.count == 24) return false;
@@ -303,12 +317,12 @@ bool press(State& s, const Controls& c, u32 note, u32 velocity, Plan& plan) {
             const bool down = sweep && (brush == 2 || (brush == 3 && s.down));
             if (sweep && brush == 3) s.down = !s.down;
             for (u32 i=0; i<shape.size; ++i)
-                add(plan,lift+s.previous[down ? shape.size-1-i : i],level,sweep ? i*pace : 0);
+                add(plan,lift+s.previous[down ? shape.size-1-i : i],level,sweep ? strum_delay(pace,i) : 0);
             // Double the lowest chord voice above the highest, never in unison.
             if (!harp(c) && !choice(c.shift_value[3],2)) {
                 i32 top = s.previous[0]+12;
                 while (top <= s.previous[shape.size-1]) top += 12;
-                add(plan,lift+top,(level+1)/2,sweep ? shape.size*pace : 0);
+                add(plan,lift+top,(level+1)/2,sweep ? strum_delay(pace,shape.size) : 0);
             }
         }
     } else {
@@ -328,7 +342,7 @@ bool press(State& s, const Controls& c, u32 note, u32 velocity, Plan& plan) {
                 const i32 index = i32(key)-12 + (down ? -i32(i) : i32(i));
                 if (index < 0 || index >= 12) break;
                 const i32 pitch = base + voicing(shape,c,u32(index),pos.inv);
-                add(plan,pitch,(level*(10-i)+9)/10,plan.count*pace);
+                add(plan,pitch,(level*(10-i)+9)/10,strum_delay(pace,plan.count));
             }
         }
     }
@@ -438,6 +452,6 @@ void display(const State& s, const Controls& c, Display& d) {
         label(d.values[4],harp(c) ? shapes[manual(c)].name : "-");
     }
     label(d.values[6],brushes[choice(c.value[6],4)]);
-    label(d.values[7],speeds[choice(c.value[7],4)]);
+    gap_label(d.values[7],gap_ms(c));
 }
 }

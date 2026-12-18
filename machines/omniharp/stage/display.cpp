@@ -106,6 +106,12 @@ void display(DisplayState& d, const State& s, const Controls& c,
     place(f,17,(root ? 158+12*i32(pad)+8*i32(pad/8) : -40)*unit,
           (black?212:215)*unit,900,0,keep);
 
+    // Physical key names stay fixed when the song is transposed.
+    const char* cue = !root ? "Start on F" : pad<8 ? "B starts C#" :
+                      pad<16 ? "+ starts A" : "A starts F";
+    text(f,26,13*unit,215*unit,unit,map>=2 ? cue : "");
+    fit(f.texts[26],13,122);
+
     // Time since the last note plan. Amplitude decays to exactly zero.
     // The string order is the emitted order, including downward sweeps.
     if (s.strike!=d.strike) { d.strike=s.strike; d.age=0; }
