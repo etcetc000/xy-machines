@@ -377,6 +377,24 @@ bool release_test(u32 hard) {
 
 int main() {
     bool ok = true;
+    for (u32 mask = 1; mask < 4096; ++mask) {
+        Keyboard held = {};
+        u32 n = 0, count = 0;
+        for (u32 i = 0; i < 12; ++i) if (mask & (1u << i)) {
+            held.note({0, 60+i, 100, true});
+            ++n;
+        }
+        if (n <= 4) ok &= expect(Keyboard::decode(held.encode(1), count) == mask && count == n, "chord");
+    }
+    activity({1, 60, 100, true});
+    activity({1, 72, 100, true});
+    activity({1, 60, 0, false});
+    ok &= expect(keyboard.encode(1) == 1, "duplicate pitch class");
+    activity({1, 72, 0, false});
+    u32 count;
+    ok &= expect(Keyboard::decode(keyboard.encode(1), count) == 0xab5 && !count, "release");
+    Bin held[] = {Bin(329.627557), Bin(195.997718), Bin(246.94165)};
+    ok &= stacks_harmonies(0, held, 3, 35, 0x891);
     ok &= tunes(432.0, 440.0, false);
     ok &= tunes(451.0, 440.0, true);
     ok &= tunes(440.0, 440.0, true);
@@ -419,13 +437,25 @@ int main() {
     ok &= stacks_harmonies(6, octaves, 2);
     ok &= stacks_harmonies(7, choir, 3);
     static_assert(live_input::valid_controls(input_controls), "packed settings must fit");
-    static_assert(input_controls.rows[0].count == 32, "all Tune modes visible");
+    static_assert(input_controls.rows[0].count == 30, "all Tune modes visible");
+    static_assert(input_controls.rows[3].count == 11 && input_controls.rows[4].initial == 4,
+                  "harmony has all voicings and starts audible");
+    for (u32 mode = 0; mode < 30; ++mode) {
+        u32 c[] = {mode, 1, 7, 1, 6, 1, 1};
+        const u32 idle = keyboard_options(c, 12);
+        ok &= expect((idle & 1023) == Keyboard::start(5) + (mode == 1 ? 12 : 25 + mode), "idle lead");
+        activity({0, 60, 120, true});
+        const u32 live = keyboard_options(c, 12);
+        ok &= expect((live & 1023) == 1 && (live >> 10) == (idle >> 10), "held controls");
+        activity({0, 60, 0, false});
+        ok &= expect(keyboard_options(c, 12) == idle, "restore lead on release");
+    }
     Bin close[] = {Bin(174.614116), Bin(220), Bin(329.627557)};
     Bin wide[] = {Bin(130.812783), Bin(220), Bin(391.995436)};
     Bin minor[] = {Bin(174.614116), Bin(207.652349), Bin(311.126984)};
-    ok &= stacks_harmonies(0, close, 3, 30, 0);
-    ok &= stacks_harmonies(0, wide, 3, 31);
-    ok &= stacks_harmonies(0, minor, 3, 30, 0x5ad);
+    ok &= stacks_harmonies(8, close, 3, 1, 0);
+    ok &= stacks_harmonies(9, wide, 3, 3);
+    ok &= stacks_harmonies(8, minor, 3, 15, 0);
     for (u32 mode = 27; mode <= 29; ++mode) {
         const double ratio = std::exp2((3.0 + 2.0 * (mode - 27)) / 12);
         ok &= tunes(163, 163 * ratio, true, mode, 0);

@@ -37,10 +37,10 @@ int main(int argc, char**) {
         phrase[i] = static_cast<i32>(1000000 * vowel * fade * (1 - 0.3*std::exp(-age/0.04)));
     }
     const bool stacks = argc > 1;
-    const u32 modes[] = {0, 30, 31, 27, 28, 29};
+    const u32 modes[] = {0, 1, 1, 27, 28, 29};
     for (u32 take = 0; take < (stacks ? 6u : 4u); ++take) {
         reset_input();
-        if (stacks) prepare_input(modes[take], 1, 15, 0xab5, {{0, 6, 0, 0}});
+        if (stacks) prepare_input(modes[take], 1, 15, 0xab5, {{take == 1 ? 8u : take == 2 ? 9u : 0u, 6, 0, 0}});
         else prepare_input(take ? 24 : 0, take >= 2, take == 1 ? 10 : 15, 0,
                       {{take == 2 ? 3u : take == 3 ? 5u : 0u, take == 2 ? 2u : 4u, 0, 0}});
         for (u32 i = 0; i < frames; i += block_frames) {

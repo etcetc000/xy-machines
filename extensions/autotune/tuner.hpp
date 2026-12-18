@@ -267,7 +267,7 @@ class Tuner {
             for (i32 distance = 1; distance < 12; ++distance) {
                 const u32 pitch_class = (static_cast<i32>(lead) + 12 + direction * distance) % 12;
                 if ((pitch_classes_ & (1u << pitch_class)) && ++steps == degrees) {
-                    interval = distance;
+                    interval = harmony_voice_ >= 10 && distance > 6 ? distance - 12 : distance;
                     break;
                 }
             }
@@ -406,6 +406,7 @@ class Tuner {
             {3, {-7, 2, 4}},    // choir
             {3, {-4, -2, 2}},   // close stack, fifth and third below, third above
             {3, {-7, -2, 4}},   // open stack with octave bass
+            {1, {1}}, {2, {1, 2}}, {3, {1, 2, 3}}, // held chord tones
         };
         if (!harmony_gain_ && harmony_voice_ != harmony_mode_) {
             harmony_voice_ = harmony_mode_;
@@ -474,11 +475,11 @@ public:
         if (hard_ != (retune == 1) || next_amount != amount_)
             note_period_ = harmony_key_ = 0;
         amount_ = next_amount;
-        // Keep the 27 existing Tune settings and the packed control layout.
         // Lift follows speech inflections at a fixed ratio, without note snap.
         lift_ = mode == 27 ? 12400 : mode == 28 ? 21944 : mode == 29 ? 32657 : 0;
-        const bool stack = mode == 30 || mode == 31;
-        harmony_mode_ = stack ? mode - 22 : harmony_mode < 8 ? harmony_mode : 0;
+        const bool stack = harmony_mode == 8 || harmony_mode == 9;
+        const bool keyboard = mode >= 32 && mode <= 35;
+        harmony_mode_ = keyboard ? (mode == 32 ? 0 : mode - 23) : harmony_mode < 10 ? harmony_mode : 0;
         harmony_blend_ = harmony_blend;
         if (was_tracking && !tracking()) reset();
         if (!amount_) wet_ = speed_ = phase_ = 0;
@@ -490,7 +491,7 @@ public:
             pitch_classes = ((intervals << root) | (intervals >> (12 - root))) & chromatic;
         } else {
             const u32 mask = automatic_mask & chromatic;
-            pitch_classes = stack ? (mask && mask != chromatic ? mask : major)
+            pitch_classes = keyboard && mask ? mask : stack && mode <= 1 ? (mask && mask != chromatic ? mask : major)
                                   : mode <= 1 && mask ? mask : chromatic;
         }
         if (pitch_classes != pitch_classes_) {
