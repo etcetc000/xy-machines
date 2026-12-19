@@ -174,7 +174,7 @@ before colouring. The final eight keys share the first column's roots.
 
 The collection pin uses the two-octave marker page. Favs runs
 `python stage/export.py <fresh-folder>/omniharp` to export the same player
-with its animated zither page for SDK 1.26 and later. This page shows the
+with its animated zither page for SDK 1.41 and later. This page shows the
 last pluck order and a brief visual decay. It does not measure audio.
 The SDK browser preview of this page is silent.
 
