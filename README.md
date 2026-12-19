@@ -1,12 +1,12 @@
 # XY Machines
 
-39 Open-XY machines with **21 synths, 17 send effects and 1 drum machine**.
+41 Open-XY machines with **21 synths, 18 send effects, 1 drum machine and 1 note player**.
 This is a source collection with independent machine releases. The SDK stays
 in a separate sibling checkout. No firmware or device data is included.
 
 ## Layout
 
-- `machines/<id>/`: Vader, Halo, Acidline,
+- `machines/<id>/`: Omniharp, Vader, Halo, Acidline,
   Rebound, Mando, Bitflip, Lustre, Gen Tape, Afterlight, X0X, and the five standalone Weave models.
 - `machines/hundekraft/`: all 25 Hundekraft ports, retaining their collection
   scripts, audition sources, original attribution and per-machine folders.
@@ -17,7 +17,7 @@ in a separate sibling checkout. No firmware or device data is included.
   extensions. They require a separate SDK checkout that supports motion
   monitoring and live input controls. See [Tilt Mic](extensions/tiltmic/README.md)
   and [Auto Tune](extensions/autotune/README.md).
-- `collection.json`: all 40 machine paths. `collections/hundekraft.json` and
+- `collection.json`: all 41 machine paths. `collections/hundekraft.json` and
   `collections/standalone.json` select the two groups.
   `collections/hundekraft-test.json` selects the 12 HK synths; rejected HK
   effects remain excluded from hardware test kits.
@@ -196,3 +196,4 @@ and documentation; it does not replace the licences of the machines.
 | lustre | Lustre | effect | [machines/lustre](machines/lustre/README.md) |
 | gentape | Gen Tape | effect | [machines/gentape](machines/gentape/README.md) |
 | afterlight | Afterlight | effect | [machines/afterlight](machines/afterlight/README.md) |
+| omniharp | Omniharp | player | [machines/omniharp](machines/omniharp/README.md) |

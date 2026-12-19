@@ -14,7 +14,7 @@ from effect_site import export_effect
 from workspace import ROOT, checked_sdk, compiler, inventory, require
 
 REPOSITORY = 'https://github.com/kristapskristaps/xy-machines'
-KINDS = {'synth': 'Synthesizer', 'drum': 'Drum machine', 'effect': 'Send effect', 'sample': 'Sample engine'}
+KINDS = {'synth': 'Synthesizer', 'drum': 'Drum machine', 'effect': 'Send effect', 'sample': 'Sample engine', 'player': 'Note player'}
 BROWSER = ('controls.mjs', 'engine.mjs', 'processor.mjs', 'display.mjs')
 HARNESS = ('index.html', 'style.css', 'theme.mjs', 'knobs.mjs', 'audio-activation.mjs', 'audio-output.mjs', 'app.mjs', 'screen.mjs', 'processor.mjs')
 

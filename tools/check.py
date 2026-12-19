@@ -55,8 +55,8 @@ def main():
                 print('Native compile:', ident, flush=True)
                 command = [sys.executable, str(sdk / 'sdk.py'), 'compile',
                            '--machine', str(machine), '--out', str(Path(folder) / ident)]
-                if json.loads((machine / 'machine.json').read_text())['kind'] == 'effect':
-                    # SDK startup requires an engine. Pair an isolated effect
+                if json.loads((machine / 'machine.json').read_text())['kind'] in ('effect', 'player'):
+                    # SDK startup requires an engine. Pair an effect or player
                     # with the collection's small Tandem synth for linking.
                     command += ['--machine', str(ROOT / 'machines/tandem')]
                 toolchain = settings().get('toolchain')
